@@ -1,0 +1,7 @@
+#!/bin/bash
+# c VMID 'cmd line' -> runs via qga with cmd /c, prints output
+id=$1; shift
+qm guest exec $id --timeout 900 -- cmd /c "$*" | python3 -c '
+import json,sys
+d=json.load(sys.stdin); sys.stdout.write(d.get("out-data","")); sys.stderr.write(d.get("err-data",""))
+if d.get("exitcode"): print("[exit",d["exitcode"],"]")'

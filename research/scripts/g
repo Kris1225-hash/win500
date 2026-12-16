@@ -1,0 +1,13 @@
+#!/bin/bash
+# g VMID 'powershell script'  -> runs via qga, prints stdout/stderr (clixml noise stripped)
+id=$1; shift
+pre='$ProgressPreference="SilentlyContinue"; '
+enc=$(printf '%s%s' "$pre" "$*" | iconv -t UTF-16LE | base64 -w0)
+qm guest exec $id --timeout 900 -- powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand $enc | python3 -c '
+import json,sys,re
+d=json.load(sys.stdin)
+sys.stdout.write(d.get("out-data",""))
+e=d.get("err-data","")
+for m in re.findall(r"<S S=\"Error\">(.*?)</S>",e): sys.stderr.write(m.replace("_x000D__x000A_","\n"))
+if not e.startswith("#< CLIXML"): sys.stderr.write(e)
+if d.get("exitcode"): print("[exit",d["exitcode"],"]")'

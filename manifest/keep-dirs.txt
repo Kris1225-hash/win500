@@ -1,0 +1,767 @@
+/
+/$Recycle.Bin
+/$Recycle.Bin/{SID}
+/Program Files
+/Program Files/Common Files
+/Program Files/Common Files/microsoft shared
+/Program Files/Common Files/microsoft shared/ink
+/Program Files/Common Files/System/Ole DB
+/Program Files/ModifiableWindowsApps
+/Program Files/Qemu-ga
+/Program Files/Spice Agent
+/Program Files/Virtio-Win
+/Program Files/Virtio-Win/Balloon
+/Program Files/Windows Media Player
+/Program Files/Windows NT
+/Program Files/Windows NT/Accessories
+/Program Files/WindowsApps
+/Program Files/WindowsApps/Microsoft.MicrosoftEdge.Stable_159.0.4402.55_neutral__8wekyb3d8bbwe
+/Program Files/WindowsApps/Microsoft.Paint_11.2412.295.0_x64__8wekyb3d8bbwe
+/Program Files/WindowsApps/Microsoft.Paint_11.2412.295.0_x64__8wekyb3d8bbwe/microsoft.system.package.metadata
+/Program Files/WindowsApps/Microsoft.UI.Xaml.2.8_8.2310.30001.0_x64__8wekyb3d8bbwe
+/Program Files/WindowsApps/Microsoft.VCLibs.140.00.UWPDesktop_14.0.33728.0_x64__8wekyb3d8bbwe
+/Program Files/WindowsApps/Microsoft.VCLibs.140.00_14.0.33519.0_x64__8wekyb3d8bbwe
+/Program Files/WindowsApps/Microsoft.WindowsNotepad_11.2501.31.0_neutral_split.scale-100_8wekyb3d8bbwe
+/Program Files/WindowsApps/Microsoft.WindowsNotepad_11.2501.31.0_x64__8wekyb3d8bbwe
+/Program Files/WindowsApps/Microsoft.WindowsNotepad_11.2501.31.0_x64__8wekyb3d8bbwe/Assets
+/Program Files/WindowsApps/Microsoft.WindowsNotepad_11.2501.31.0_x64__8wekyb3d8bbwe/microsoft.system.package.metadata
+/Program Files/WindowsApps/Microsoft.WindowsNotepad_11.2501.31.0_x64__8wekyb3d8bbwe/Notepad
+/Program Files/WindowsApps/Microsoft.WindowsNotepad_11.2501.31.0_x64__8wekyb3d8bbwe/Notepad/NotepadXamlUI
+/Program Files/WindowsApps/Microsoft.WindowsTerminal_1.18.10301.0_x64__8wekyb3d8bbwe
+/Program Files/WindowsApps/Microsoft.WindowsTerminal_1.18.10301.0_x64__8wekyb3d8bbwe/Images
+/Program Files/WindowsApps/Microsoft.WindowsTerminal_1.18.10301.0_x64__8wekyb3d8bbwe/ProfileIcons
+/Program Files/WindowsApps/MutableBackup
+/Program Files/WindowsPowerShell/Modules
+/Program Files/WindowsPowerShell/Modules/PackageManagement
+/Program Files/WindowsPowerShell/Modules/Pester
+/Program Files/WindowsPowerShell/Modules/PowerShellGet
+/Program Files/WindowsPowerShell/Modules/PSReadLine
+/ProgramData
+/ProgramData/Microsoft
+/ProgramData/Microsoft/Crypto
+/ProgramData/Microsoft/Crypto/RSA
+/ProgramData/Microsoft/Crypto/RSA/MachineKeys
+/ProgramData/Microsoft/IdentityCRL/production
+/ProgramData/Microsoft/MF
+/ProgramData/Microsoft/User Account Pictures
+/ProgramData/Microsoft/Vault
+/ProgramData/Microsoft/Vault/AC658CB4-9126-49BD-B877-31EEDAB3F204
+/ProgramData/Microsoft/Windows
+/ProgramData/Microsoft/Windows/AppRepository
+/ProgramData/Microsoft/Windows/AppRepository/Packages
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.LockApp_10.0.26100.4202_neutral__cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.UI.Xaml.2.8_8.2310.30001.0_x64__8wekyb3d8bbwe
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.UI.Xaml.CBS_9.2504.3002.0_x64__8wekyb3d8bbwe
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.VCLibs.140.00.UWPDesktop_14.0.33728.0_x64__8wekyb3d8bbwe
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.VCLibs.140.00_14.0.33519.0_x64__8wekyb3d8bbwe
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.Windows.AugLoop.CBS_1.1126.2131.0_x64__8wekyb3d8bbwe
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.Windows.ContentDeliveryManager_10.0.26100.1_neutral_neutral_cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.Windows.StartMenuExperienceHost_10.0.26100.4768_neutral_neutral_cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.WindowsAppRuntime.CBS.1.6_6000.561.2259.100_x64__8wekyb3d8bbwe
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.WindowsNotepad_11.2501.31.0_x64__8wekyb3d8bbwe
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.WindowsTerminal_1.18.10301.0_x64__8wekyb3d8bbwe
+/ProgramData/Microsoft/Windows/AppRepository/Packages/Microsoft.WindowsTerminal_1.18.10301.0_x64__8wekyb3d8bbwe/PackagedCom
+/ProgramData/Microsoft/Windows/AppRepository/Packages/MicrosoftWindows.54792954.Filons_1000.26100.6584.0_x64__cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/MicrosoftWindows.Client.CBS_1000.26100.234.0_x64__cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/MicrosoftWindows.Client.Core_1000.26100.78.0_x64__cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/MicrosoftWindows.Client.CoreAI_1000.26100.6584.0_x64__cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/MicrosoftWindows.Client.FileExp_1000.26100.4.0_x64__cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/MicrosoftWindows.Client.OOBE_1000.26100.15.0_x64__cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/MicrosoftWindows.Client.Photon_1000.26100.10.0_x64__cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/AppRepository/Packages/windows.immersivecontrolpanel_10.0.8.1000_neutral_neutral_cw5n1h2txyewy
+/ProgramData/Microsoft/Windows/Caches
+/ProgramData/Microsoft/Windows/CapabilityAccessManager
+/ProgramData/Microsoft/Windows/ClipSVC
+/ProgramData/Microsoft/Windows/ClipSVC/GenuineTicket
+/ProgramData/Microsoft/Windows/ClipSVC/Install/Apps
+/ProgramData/Microsoft/Windows/Models
+/ProgramData/Microsoft/Windows/OneSettings
+/ProgramData/Microsoft/Windows/Start Menu
+/ProgramData/Microsoft/Windows/Start Menu/Programs
+/ProgramData/Microsoft/Windows/Start Menu/Programs/Accessibility
+/ProgramData/Microsoft/Windows/Start Menu/Programs/Accessories
+/ProgramData/Microsoft/Windows/Start Menu/Programs/Accessories/System Tools
+/ProgramData/Microsoft/Windows/Start Menu/Programs/Administrative Tools
+/ProgramData/Microsoft/Windows/Start Menu/Programs/Maintenance
+/ProgramData/Microsoft/Windows/Start Menu/Programs/Startup
+/ProgramData/Microsoft/Windows/Start Menu/Programs/System Tools
+/ProgramData/Microsoft/Windows/Start Menu/Programs/Windows PowerShell
+/ProgramData/Microsoft/Windows/SystemData
+/ProgramData/Microsoft/Windows/SystemData/S-1-5-18
+/ProgramData/Microsoft/Windows/SystemData/S-1-5-18/ReadOnly
+/ProgramData/Microsoft/Windows/SystemData/S-1-5-18/ReadOnly/LockScreen_Z
+/ProgramData/Microsoft/Windows/SystemData/{SID}
+/ProgramData/Microsoft/Windows/SystemData/{SID}/ReadOnly
+/ProgramData/Microsoft/Windows/SystemData/{SID}/ReadOnly/LockScreen_O
+/ProgramData/Microsoft/Windows/UUS
+/ProgramData/Microsoft/Windows/UUS/Packages
+/ProgramData/Microsoft/Windows/UUS/State
+/ProgramData/Microsoft/Windows/wfp
+/ProgramData/Packages
+/ProgramData/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe
+/ProgramData/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe/{SID}
+/ProgramData/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe/{SID}/SystemAppData
+/ProgramData/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe/{SID}/SystemAppData/Helium
+/ProgramData/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe/{SID}/SystemAppData/Helium/Cache
+/ProgramData/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe
+/ProgramData/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/{SID}
+/ProgramData/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/{SID}/SystemAppData
+/ProgramData/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/{SID}/SystemAppData/Helium
+/ProgramData/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/{SID}/SystemAppData/Helium/Cache
+/ProgramData/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy
+/ProgramData/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/{SID}
+/ProgramData/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/{SID}/SystemAppData
+/ProgramData/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/{SID}/SystemAppData/Helium
+/ProgramData/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/{SID}/SystemAppData/Helium/Cache
+/ProgramData/qemu-ga
+/ProgramData/WindowsPerformanceRecorder
+/ProgramData/WindowsPerformanceRecorder/NGenPdbs_Cache
+/System Volume Information
+/System Volume Information/AadRecoveryPasswordDelete
+/System Volume Information/ClientRecoveryPasswordRotation
+/System Volume Information/FveDecryptedVolumeFolder
+/Users
+/Users/Default
+/Users/Default/AppData/Local
+/Users/Default/AppData/Local/Microsoft/Windows
+/Users/Default/AppData/Roaming
+/Users/{USER}
+/Users/{USER}/AppData
+/Users/{USER}/AppData/Local
+/Users/{USER}/AppData/Local/ConnectedDevicesPlatform
+/Users/{USER}/AppData/Local/ConnectedDevicesPlatform/L.{USER}
+/Users/{USER}/AppData/Local/D3DSCache
+/Users/{USER}/AppData/Local/D3DSCache/faed29a94b1d16bf
+/Users/{USER}/AppData/Local/Microsoft
+/Users/{USER}/AppData/Local/Microsoft/Credentials
+/Users/{USER}/AppData/Local/Microsoft/Feeds Cache
+/Users/{USER}/AppData/Local/Microsoft/GameDVR
+/Users/{USER}/AppData/Local/Microsoft/GameDVR/GameMRU
+/Users/{USER}/AppData/Local/Microsoft/input/en-GB
+/Users/{USER}/AppData/Local/Microsoft/OneDrive
+/Users/{USER}/AppData/Local/Microsoft/OneDrive/26.218.1108.0006
+/Users/{USER}/AppData/Local/Microsoft/PenWorkspace
+/Users/{USER}/AppData/Local/Microsoft/TokenBroker
+/Users/{USER}/AppData/Local/Microsoft/TokenBroker/Cache
+/Users/{USER}/AppData/Local/Microsoft/Vault
+/Users/{USER}/AppData/Local/Microsoft/Vault/4BF4C442-9B8A-41A0-B380-DD4A704DDB28
+/Users/{USER}/AppData/Local/Microsoft/Windows
+/Users/{USER}/AppData/Local/Microsoft/Windows/0
+/Users/{USER}/AppData/Local/Microsoft/Windows/1033
+/Users/{USER}/AppData/Local/Microsoft/Windows/ActionCenterCache
+/Users/{USER}/AppData/Local/Microsoft/Windows/Burn
+/Users/{USER}/AppData/Local/Microsoft/Windows/Burn/Burn
+/Users/{USER}/AppData/Local/Microsoft/Windows/Burn/Burn1
+/Users/{USER}/AppData/Local/Microsoft/Windows/Burn/Burn2
+/Users/{USER}/AppData/Local/Microsoft/Windows/Caches
+/Users/{USER}/AppData/Local/Microsoft/Windows/Explorer
+/Users/{USER}/AppData/Local/Microsoft/Windows/History
+/Users/{USER}/AppData/Local/Microsoft/Windows/History/History.IE5
+/Users/{USER}/AppData/Local/Microsoft/Windows/History/Low
+/Users/{USER}/AppData/Local/Microsoft/Windows/History/Low/History.IE5
+/Users/{USER}/AppData/Local/Microsoft/Windows/IECompatCache
+/Users/{USER}/AppData/Local/Microsoft/Windows/IECompatCache/Low
+/Users/{USER}/AppData/Local/Microsoft/Windows/IECompatUaCache
+/Users/{USER}/AppData/Local/Microsoft/Windows/IECompatUaCache/Low
+/Users/{USER}/AppData/Local/Microsoft/Windows/INetCache
+/Users/{USER}/AppData/Local/Microsoft/Windows/INetCache/IE
+/Users/{USER}/AppData/Local/Microsoft/Windows/INetCookies
+/Users/{USER}/AppData/Local/Microsoft/Windows/INetCookies/DNTException
+/Users/{USER}/AppData/Local/Microsoft/Windows/INetCookies/DNTException/Low
+/Users/{USER}/AppData/Local/Microsoft/Windows/INetCookies/ESE
+/Users/{USER}/AppData/Local/Microsoft/Windows/INetCookies/Low
+/Users/{USER}/AppData/Local/Microsoft/Windows/INetCookies/PrivacIE
+/Users/{USER}/AppData/Local/Microsoft/Windows/INetCookies/PrivacIE/Low
+/Users/{USER}/AppData/Local/Microsoft/Windows/Notifications
+/Users/{USER}/AppData/Local/Microsoft/Windows/Notifications/wpnidm
+/Users/{USER}/AppData/Local/Microsoft/Windows/PPBCompatCache
+/Users/{USER}/AppData/Local/Microsoft/Windows/PPBCompatCache/Low
+/Users/{USER}/AppData/Local/Microsoft/Windows/PPBCompatUaCache
+/Users/{USER}/AppData/Local/Microsoft/Windows/PPBCompatUaCache/Low
+/Users/{USER}/AppData/Local/Microsoft/Windows/SFAP
+/Users/{USER}/AppData/Local/Microsoft/Windows/TaskManager
+/Users/{USER}/AppData/Local/Microsoft/Windows/WinX
+/Users/{USER}/AppData/Local/Microsoft/Windows/WinX/Group1
+/Users/{USER}/AppData/Local/Microsoft/Windows/WinX/Group2
+/Users/{USER}/AppData/Local/Microsoft/Windows/WinX/Group3
+/Users/{USER}/AppData/Local/Microsoft/WindowsApps
+/Users/{USER}/AppData/Local/Packages
+/Users/{USER}/AppData/Local/Packages/ActiveSync/LocalState/DiagOutputDir
+/Users/{USER}/AppData/Local/Packages/Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy
+/Users/{USER}/AppData/Local/Packages/Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy/AC
+/Users/{USER}/AppData/Local/Packages/Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy/LocalState
+/Users/{USER}/AppData/Local/Packages/Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy/Settings
+/Users/{USER}/AppData/Local/Packages/Microsoft.LockApp_cw5n1h2txyewy
+/Users/{USER}/AppData/Local/Packages/Microsoft.LockApp_cw5n1h2txyewy/Settings
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/AC
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/AC/INetCache
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/AC/INetCookies
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/AC/INetCookies/ESE
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/AC/INetHistory
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/AC/INetHistory/BackgroundTransferApi
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/AC/INetHistory/BackgroundTransferApiGroup
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/AC/Microsoft/CryptnetUrlCache/Content
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/AC/Microsoft/CryptnetUrlCache/MetaData
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/AC/TokenBroker/Cache
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/202914
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/280810
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/280811
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/280815
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/310091
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/310093
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/338387
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/338389
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/353694
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/353698
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/88000045
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/88000161
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/88000163
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/88000165
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/ContentManagementSDK/Creatives/onesettings_waas_featuremanagement
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/StagedAssets
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/202914
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/280810
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/280811
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/280815
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/310091
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/338387
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/338389
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/353698
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/88000045
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/88000161
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/88000163
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/LocalState/TargetedContentCache/v3/88000165
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/Settings
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ShellExperienceHost_cw5n1h2txyewy
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.ShellExperienceHost_cw5n1h2txyewy/TempState
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC/INetCache
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC/INetCookies
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC/INetCookies/ESE
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC/INetHistory
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC/Microsoft
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC/Microsoft/CryptnetUrlCache
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC/Microsoft/CryptnetUrlCache/Content
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC/Microsoft/CryptnetUrlCache/MetaData
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC/TokenBroker
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/AC/TokenBroker/Cache
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/LocalState
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/Settings
+/Users/{USER}/AppData/Local/Packages/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/TempState
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe/LocalState/TabState
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe/LocalState/WindowState
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe/Settings
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe/SystemAppData
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsNotepad_8wekyb3d8bbwe/SystemAppData/Helium
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalCache
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalCache/Local
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/SystemAppData
+/Users/{USER}/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/SystemAppData/Helium
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/AC
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/AC/Temp
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/AC/TokenBroker/Cache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/ConstraintIndex
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/ConstraintIndex/Input_{e3cb7bd9-a0e9-4f6b-9b71-fd9c5ca9cd4f}
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/AutoLaunchProtocolsComponent
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/AutoLaunchProtocolsComponent/1.0.0.12
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/CertificateRevocation
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/component_crx_cache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Crashpad
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Crashpad/attachments
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Crashpad/reports
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/AutofillAiModelCache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/AutofillStrikeDatabase
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/blob_storage
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/BudgetDatabase
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Cache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Cache/Cache_Data
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Cache/No_Vary_Search
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/ClientCertificates
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Code Cache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Code Cache/js
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Code Cache/js/index-dir
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Code Cache/wasm
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Code Cache/wasm/index-dir
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/commerce_subscription_db
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/DawnGraphiteCache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/DawnWebGPUCache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/discount_infos_db
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/discounts_db
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Download Service
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Download Service/EntryDB
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Download Service/Files
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/EdgeEDrop
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/EdgeSessions
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Extension Rules
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Extension Scripts
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Extension State
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Feature Engagement Tracker
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Feature Engagement Tracker/AvailabilityDB
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Feature Engagement Tracker/EventDB
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/GPUCache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/IndexedDB
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/IndexedDB/https_www.bing.com_0.indexeddb.leveldb
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Local Storage
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Local Storage/leveldb
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Network
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/optimization_guide_hint_cache_store
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/parcel_tracking_db
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/PersistentOriginTrials
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Safe Browsing Network
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Service Worker
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Service Worker/CacheStorage
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Service Worker/CacheStorage/3b278e44f1419f0b07a0417a936be8182ad635d4
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Service Worker/CacheStorage/3b278e44f1419f0b07a0417a936be8182ad635d4/2797e4d7-47f3-41c4-acf7-02978c4a5c8f
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Service Worker/CacheStorage/3b278e44f1419f0b07a0417a936be8182ad635d4/2797e4d7-47f3-41c4-acf7-02978c4a5c8f/index-dir
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Service Worker/Database
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Service Worker/ScriptCache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Service Worker/ScriptCache/index-dir
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Session Storage
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Sessions
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Sessions_Encrypted
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Shared Dictionary
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Shared Dictionary/cache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Shared Dictionary/cache/index-dir
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/shared_proto_db
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/shared_proto_db/metadata
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Site Characteristics Database
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Sync Data
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/Sync Data/LevelDB
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Default/WebStorage
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/extensions_crx_cache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/GPUPersistentCache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/GPUPersistentCache/DawnGraphiteCache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/GPUPersistentCache/DawnGraphiteCache/PKM2JGGGV2EYZOLY3KK23VB7V5RD7YCD
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/GrShaderCache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/hyphen-data
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/hyphen-data/120.0.6050.0
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/MEIPreload
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/OriginTrials
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/PKIMetadata
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/PKIMetadata/74.0.0.0
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/ShaderCache
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Speech Recognition
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Speech Recognition/1.15.0.1
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Subresource Filter/Indexed Rules
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Subresource Filter/Indexed Rules/38
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Subresource Filter/Unindexed Rules
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Subresource Filter/Unindexed Rules/2026.12.11.3
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/Trust Protection Lists
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/TrustTokenKeyCommitments
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/TrustTokenKeyCommitments/2026.10.12.1
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/EBWebView/WidevineCdm
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/LocalState/Search
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/Settings
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/SystemAppData/Helium
+/Users/{USER}/AppData/Local/Packages/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/TempState
+/Users/{USER}/AppData/Local/Packages/windows.immersivecontrolpanel_cw5n1h2txyewy
+/Users/{USER}/AppData/Local/Packages/windows.immersivecontrolpanel_cw5n1h2txyewy/TempState
+/Users/{USER}/AppData/Local/Publishers
+/Users/{USER}/AppData/Local/Publishers/8wekyb3d8bbwe
+/Users/{USER}/AppData/Local/Temp
+/Users/{USER}/AppData/Local/VirtualStore
+/Users/{USER}/AppData/LocalLow
+/Users/{USER}/AppData/LocalLow/Microsoft
+/Users/{USER}/AppData/LocalLow/Microsoft/CryptnetUrlCache/Content
+/Users/{USER}/AppData/LocalLow/Microsoft/CryptnetUrlCache/MetaData
+/Users/{USER}/AppData/LocalLow/Microsoft/Internet Explorer
+/Users/{USER}/AppData/LocalLow/Microsoft/Internet Explorer/DOMStore
+/Users/{USER}/AppData/LocalLow/Microsoft/Internet Explorer/EdpDomStore
+/Users/{USER}/AppData/LocalLow/Microsoft/Internet Explorer/EmieSiteList
+/Users/{USER}/AppData/LocalLow/Microsoft/Internet Explorer/EmieUserList
+/Users/{USER}/AppData/LocalLow/Microsoft/Internet Explorer/IEFlipAheadCache
+/Users/{USER}/AppData/Roaming
+/Users/{USER}/AppData/Roaming/Microsoft
+/Users/{USER}/AppData/Roaming/Microsoft/Credentials
+/Users/{USER}/AppData/Roaming/Microsoft/Crypto
+/Users/{USER}/AppData/Roaming/Microsoft/Crypto/Keys
+/Users/{USER}/AppData/Roaming/Microsoft/Internet Explorer
+/Users/{USER}/AppData/Roaming/Microsoft/Internet Explorer/Quick Launch
+/Users/{USER}/AppData/Roaming/Microsoft/Internet Explorer/Quick Launch/User Pinned
+/Users/{USER}/AppData/Roaming/Microsoft/Internet Explorer/Quick Launch/User Pinned/ImplicitAppShortcuts
+/Users/{USER}/AppData/Roaming/Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar
+/Users/{USER}/AppData/Roaming/Microsoft/Internet Explorer/UserData
+/Users/{USER}/AppData/Roaming/Microsoft/Internet Explorer/UserData/Low
+/Users/{USER}/AppData/Roaming/Microsoft/Network
+/Users/{USER}/AppData/Roaming/Microsoft/Network/Connections
+/Users/{USER}/AppData/Roaming/Microsoft/Network/Connections/Pbk
+/Users/{USER}/AppData/Roaming/Microsoft/Network/Connections/Pbk/_hiddenPbk
+/Users/{USER}/AppData/Roaming/Microsoft/Protect
+/Users/{USER}/AppData/Roaming/Microsoft/Protect/{SID}
+/Users/{USER}/AppData/Roaming/Microsoft/Spelling
+/Users/{USER}/AppData/Roaming/Microsoft/Spelling/neutral
+/Users/{USER}/AppData/Roaming/Microsoft/SystemCertificates
+/Users/{USER}/AppData/Roaming/Microsoft/SystemCertificates/My
+/Users/{USER}/AppData/Roaming/Microsoft/SystemCertificates/My/Certificates
+/Users/{USER}/AppData/Roaming/Microsoft/SystemCertificates/My/CRLs
+/Users/{USER}/AppData/Roaming/Microsoft/SystemCertificates/My/CTLs
+/Users/{USER}/AppData/Roaming/Microsoft/Vault
+/Users/{USER}/AppData/Roaming/Microsoft/Windows
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/CloudStore
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Libraries
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Network Shortcuts
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Printer Shortcuts
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Recent
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Recent/AutomaticDestinations
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Recent/CustomDestinations
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Start Menu
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessibility
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Accessories
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Administrative Tools
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Maintenance
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/System Tools
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Windows PowerShell
+/Users/{USER}/AppData/Roaming/Microsoft/Windows/Themes
+/Users/{USER}/Contacts
+/Users/{USER}/Desktop
+/Users/{USER}/Documents
+/Users/{USER}/Downloads
+/Users/{USER}/Favorites
+/Users/{USER}/Links
+/Users/{USER}/Music
+/Users/{USER}/OneDrive
+/Users/{USER}/Pictures
+/Users/{USER}/Saved Games
+/Users/{USER}/Searches
+/Users/{USER}/Videos
+/Users/Public
+/Users/Public/Desktop
+/Users/Public/Documents
+/Users/Public/Pictures
+/Windows
+/Windows/apppatch
+/Windows/apppatch/MergeSdbFilesSource
+/Windows/AppReadiness
+/Windows/assembly
+/Windows/assembly/GAC_MSIL
+/Windows/assembly/NativeImages_v4.0.30319_64
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.M870d558a#
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.M870d558a#/512f1aa771497f1c5a5cccb99665a981
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.Mf49f6405#
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.Mf49f6405#/26caf7c6cd61c21d731ad51c3c0b4692
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.P521220ea#
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.P521220ea#/dc85ecd3baff793073f0937951de5157
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.P6f792626#
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.P6f792626#/381003111201b9e93baa7d91c94ca1bb
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.Pae3498d9#
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.Pae3498d9#/218ada55d0662b02d4c67df6b332e489
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.Pb378ec07#
+/Windows/assembly/NativeImages_v4.0.30319_64/Microsoft.Pb378ec07#/96f748786db96e4095b0a0402a3cfcae
+/Windows/assembly/NativeImages_v4.0.30319_64/mscorlib
+/Windows/assembly/NativeImages_v4.0.30319_64/mscorlib/5b8c945e30aa4099a8c0741d874b8f36
+/Windows/assembly/NativeImages_v4.0.30319_64/System
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Confe64a9051#
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Confe64a9051#/9522e9d60dce78466351819fac6f1535
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Configuration
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Configuration/cf1e8b44062fd12d40f582e2b1857b6e
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Core
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Core/8819bf9c3cfd5f3086be099fc8d43355
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Data
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Data/c0f2267703d2c3d0768dbc57d53e7e3c
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Dired13b18a9#
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Dired13b18a9#/db25590f5c6520057ee01f6d1195a529
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Manaa57fc8cc#
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Manaa57fc8cc#/a5059cabee51b63ca636d3c567a63e6e
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Management
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Management/d5d4c2f82133638be395e71f5164da00
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Serv759bfb78#
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Serv759bfb78#/d44f46176e6eeb813ad7419aec59ee0b
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Transactions
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Transactions/9dc77def1d4d12af3fc58732dcaa3459
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Windows.Forms
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Windows.Forms/31927bf0a5cc32035fc779bd4cb73aa1
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Xml
+/Windows/assembly/NativeImages_v4.0.30319_64/System.Xml/e248bc3aca9afeb10c95a0411d8bf61f
+/Windows/assembly/NativeImages_v4.0.30319_64/System/a8c3a8bedc935407a7f5f21e97aa1003
+/Windows/bcastdvr
+/Windows/Boot
+/Windows/Boot/Fonts
+/Windows/Boot/Resources
+/Windows/Boot/Resources/en-US
+/Windows/Branding
+/Windows/Branding/Basebrd
+/Windows/Branding/Basebrd/en-US
+/Windows/Cursors
+/Windows/debug
+/Windows/Downloaded Program Files
+/Windows/en-US
+/Windows/Fonts
+/Windows/Globalization
+/Windows/Globalization/ELS/SpellDictionaries
+/Windows/Globalization/ELS/Transliteration
+/Windows/Globalization/Sorting
+/Windows/INF
+/Windows/INF/WmiApRpl
+/Windows/INF/WmiApRpl/0009
+/Windows/Logs
+/Windows/Media
+/Windows/Registration
+/Windows/rescache
+/Windows/rescache/_merged
+/Windows/rescache/_merged/1728097128
+/Windows/rescache/_merged/2498821192
+/Windows/rescache/_merged/3258840836
+/Windows/rescache/_merged/3702825780
+/Windows/rescache/_merged/3916531933
+/Windows/rescache/_merged/528671277
+/Windows/rescache/_merged/530851864
+/Windows/rescache/_merged/582800500
+/Windows/rescache/_merged/745637263
+/Windows/Resources
+/Windows/Resources/Ease of Access Themes
+/Windows/Resources/Themes
+/Windows/Resources/Themes/aero
+/Windows/Resources/Themes/aero/Shell
+/Windows/Resources/Themes/aero/Shell/NormalColor
+/Windows/Resources/Themes/aero/VSCache
+/Windows/security
+/Windows/security/EDP/Logs
+/Windows/ServiceProfiles
+/Windows/ServiceProfiles/LocalService
+/Windows/ServiceProfiles/LocalService/AppData
+/Windows/ServiceProfiles/LocalService/AppData/Local
+/Windows/ServiceProfiles/LocalService/AppData/Local/Microsoft
+/Windows/ServiceProfiles/LocalService/AppData/Local/Microsoft/Windows
+/Windows/ServiceProfiles/LocalService/AppData/Local/Microsoft/Windows/Safety
+/Windows/ServiceProfiles/LocalService/AppData/Local/Microsoft/Windows/Safety/network
+/Windows/ServiceProfiles/LocalService/AppData/Local/Microsoft/Windows/Safety/network/local
+/Windows/ServiceProfiles/LocalService/AppData/Local/Temp
+/Windows/ServiceProfiles/LocalService/AppData/Roaming/Microsoft
+/Windows/ServiceProfiles/LocalService/AppData/Roaming/Microsoft/SystemCertificates/My/Certificates
+/Windows/ServiceProfiles/LocalService/AppData/Roaming/Microsoft/SystemCertificates/My/CRLs
+/Windows/ServiceProfiles/LocalService/AppData/Roaming/Microsoft/SystemCertificates/My/CTLs
+/Windows/ServiceProfiles/LocalService/Desktop
+/Windows/ServiceProfiles/NetworkService
+/Windows/ServiceProfiles/NetworkService/AppData
+/Windows/ServiceProfiles/NetworkService/AppData/Local
+/Windows/ServiceProfiles/NetworkService/AppData/Local/AutoTrace/Capture
+/Windows/ServiceProfiles/NetworkService/AppData/Local/AutoTrace/Transfer
+/Windows/ServiceProfiles/NetworkService/AppData/Local/Microsoft
+/Windows/ServiceProfiles/NetworkService/AppData/Local/Microsoft/Windows
+/Windows/ServiceProfiles/NetworkService/AppData/Local/Temp
+/Windows/ServiceProfiles/NetworkService/AppData/Roaming/Microsoft
+/Windows/ServiceProfiles/NetworkService/AppData/Roaming/Microsoft/SystemCertificates/My/Certificates
+/Windows/ServiceProfiles/NetworkService/AppData/Roaming/Microsoft/SystemCertificates/My/CRLs
+/Windows/ServiceProfiles/NetworkService/AppData/Roaming/Microsoft/SystemCertificates/My/CTLs
+/Windows/ServiceProfiles/NetworkService/Desktop
+/Windows/ServiceState
+/Windows/ServiceState/EventLog
+/Windows/ServiceState/EventLog/Data
+/Windows/ServiceState/WinHttpAutoProxySvc
+/Windows/ServiceState/WinHttpAutoProxySvc/Data
+/Windows/ServiceState/wmansvc
+/Windows/ShellComponents
+/Windows/ShellExperiences
+/Windows/System32
+/Windows/System32/AppLocker
+/Windows/System32/CatRoot
+/Windows/System32/CatRoot/{127D0A1D-4EF2-11D1-8608-00C04FC295EE}
+/Windows/System32/CatRoot/{F750E6C3-38EE-11D1-85E5-00C04FC295EE}
+/Windows/System32/catroot2
+/Windows/System32/catroot2/{127D0A1D-4EF2-11D1-8608-00C04FC295EE}
+/Windows/System32/catroot2/{F750E6C3-38EE-11D1-85E5-00C04FC295EE}
+/Windows/System32/CodeIntegrity
+/Windows/System32/CodeIntegrity/CIPolicies
+/Windows/System32/CodeIntegrity/CIPolicies/Active
+/Windows/System32/config
+/Windows/System32/config/BFS
+/Windows/System32/config/systemprofile
+/Windows/System32/config/systemprofile/AppData
+/Windows/System32/config/systemprofile/AppData/Local
+/Windows/System32/config/systemprofile/AppData/Local/Microsoft
+/Windows/System32/config/systemprofile/AppData/Local/Microsoft/Credentials
+/Windows/System32/config/systemprofile/AppData/Local/Microsoft/input/en-GB
+/Windows/System32/config/systemprofile/AppData/Local/Microsoft/Windows
+/Windows/System32/config/systemprofile/AppData/Local/Microsoft/Windows/CloudAPCache
+/Windows/System32/config/systemprofile/AppData/Local/Microsoft/Windows/CloudAPCache/AzureAD
+/Windows/System32/config/systemprofile/AppData/Local/Microsoft/Windows/CloudAPCache/MicrosoftAccount
+/Windows/System32/config/systemprofile/AppData/Local/Microsoft/Windows/PowerShell
+/Windows/System32/config/systemprofile/AppData/Local/Microsoft/WindowsApps
+/Windows/System32/config/systemprofile/AppData/Local/Packages/microsoft.windows.fontdrvhost
+/Windows/System32/config/systemprofile/AppData/Local/Packages/microsoft.windows.fontdrvhost/AC
+/Windows/System32/config/systemprofile/AppData/Local/Packages/microsoft.windows.fontdrvhost/AC/INetCache
+/Windows/System32/config/systemprofile/AppData/Local/Packages/microsoft.windows.fontdrvhost/AC/INetCookies
+/Windows/System32/config/systemprofile/AppData/Local/Packages/microsoft.windows.fontdrvhost/AC/INetHistory
+/Windows/System32/config/systemprofile/AppData/Local/Packages/microsoft.windows.fontdrvhost/AC/Temp
+/Windows/System32/config/systemprofile/AppData/Roaming
+/Windows/System32/config/systemprofile/AppData/Roaming/Microsoft
+/Windows/System32/config/systemprofile/AppData/Roaming/Microsoft/SystemCertificates
+/Windows/System32/config/systemprofile/AppData/Roaming/Microsoft/SystemCertificates/My
+/Windows/System32/config/systemprofile/AppData/Roaming/Microsoft/SystemCertificates/My/Certificates
+/Windows/System32/config/systemprofile/AppData/Roaming/Microsoft/SystemCertificates/My/CRLs
+/Windows/System32/config/systemprofile/AppData/Roaming/Microsoft/SystemCertificates/My/CTLs
+/Windows/System32/drivers
+/Windows/System32/drivers/DriverData
+/Windows/System32/drivers/en-US
+/Windows/System32/drivers/etc
+/Windows/System32/drivers/wd
+/Windows/System32/DriverStore
+/Windows/System32/DriverStore/en-US
+/Windows/System32/DriverStore/FileRepository
+/Windows/System32/DriverStore/FileRepository/balloon.inf_amd64_91ac83f8d195ee7e
+/Windows/System32/DriverStore/FileRepository/basicdisplay.inf_amd64_2753efdbb0d9a226
+/Windows/System32/DriverStore/FileRepository/basicrender.inf_amd64_59b5b93ba07057a4
+/Windows/System32/DriverStore/FileRepository/compositebus.inf_amd64_8cf6fa9d3afdfa25
+/Windows/System32/DriverStore/FileRepository/fwcfg.inf_amd64_eae304e484876166
+/Windows/System32/DriverStore/FileRepository/genpass.inf_amd64_0c82d80c9252c9bd
+/Windows/System32/DriverStore/FileRepository/networkprivacypolicy.inf_amd64_e73c465ec80e3c65
+/Windows/System32/DriverStore/FileRepository/prm.inf_amd64_7c38475757a1f016
+/Windows/System32/DriverStore/FileRepository/swenum.inf_amd64_8b9dd76f362e3ec6
+/Windows/System32/DriverStore/FileRepository/uiomap.inf_amd64_30a8c41a2a11d155
+/Windows/System32/DriverStore/FileRepository/umbus.inf_amd64_914dd46b4b013b1b
+/Windows/System32/DriverStore/FileRepository/vioser.inf_amd64_08573a4e4a751b1e
+/Windows/System32/en
+/Windows/System32/en-GB
+/Windows/System32/en-US
+/Windows/System32/GroupPolicy
+/Windows/System32/LogFiles
+/Windows/System32/Microsoft
+/Windows/System32/Microsoft-Edge-WebView
+/Windows/System32/Microsoft/Protect
+/Windows/System32/Microsoft/Protect/S-1-5-18
+/Windows/System32/Microsoft/Protect/S-1-5-18/User
+/Windows/System32/oobe
+/Windows/System32/OpenSSH
+/Windows/System32/PerceptionSimulation
+/Windows/System32/ras
+/Windows/System32/ShellExperiences
+/Windows/System32/SleepStudy
+/Windows/System32/spool
+/Windows/System32/spool/drivers/color
+/Windows/System32/spool/drivers/x64/3
+/Windows/System32/spool/PRINTERS
+/Windows/System32/spp
+/Windows/System32/spp/plugin-manifests-signed
+/Windows/System32/Tasks
+/Windows/System32/Tasks/Microsoft
+/Windows/System32/Tasks/Microsoft/Windows
+/Windows/System32/Tasks/Microsoft/Windows/SoftwareProtectionPlatform
+/Windows/System32/wbem
+/Windows/System32/wbem/AutoRecover
+/Windows/System32/wbem/en-US
+/Windows/System32/wbem/Logs
+/Windows/System32/wbem/MOF
+/Windows/System32/wbem/MOF/bad
+/Windows/System32/wbem/MOF/good
+/Windows/System32/wbem/Performance
+/Windows/System32/wbem/Repository
+/Windows/System32/WindowsPowerShell
+/Windows/System32/WindowsPowerShell/v1.0
+/Windows/System32/WindowsPowerShell/v1.0/en-US
+/Windows/System32/WindowsPowerShell/v1.0/Modules
+/Windows/System32/WindowsPowerShell/v1.0/Modules/AppvClient
+/Windows/System32/WindowsPowerShell/v1.0/Modules/BitLocker
+/Windows/System32/WindowsPowerShell/v1.0/Modules/CimCmdlets
+/Windows/System32/WindowsPowerShell/v1.0/Modules/Dism
+/Windows/System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.LocalAccounts
+/Windows/System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.LocalAccounts/1.0.0.0
+/Windows/System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.Management
+/Windows/System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.Security
+/Windows/System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.Utility
+/Windows/System32/WindowsPowerShell/v1.0/Modules/Microsoft.WSMan.Management
+/Windows/System32/WindowsPowerShell/v1.0/Modules/ScheduledTasks
+/Windows/System32/WindowsPowerShell/v1.0/Modules/UEV
+/Windows/System32/WindowsPowerShell/v1.0/Modules/Whea
+/Windows/System32/WindowsPowerShell/v1.0/Modules/WindowsErrorReporting
+/Windows/System32/WindowsPowerShell/v1.0/Modules/WindowsSearch
+/Windows/System32/winevt
+/Windows/System32/winevt/Logs
+/Windows/System32/WinMetadata
+/Windows/SystemApps
+/Windows/SystemApps/Microsoft.AAD.BrokerPlugin_cw5n1h2txyewy
+/Windows/SystemApps/Microsoft.LockApp_cw5n1h2txyewy
+/Windows/SystemApps/Microsoft.LockApp_cw5n1h2txyewy/Assets
+/Windows/SystemApps/Microsoft.LockApp_cw5n1h2txyewy/pris
+/Windows/SystemApps/Microsoft.UI.Xaml.CBS_8wekyb3d8bbwe
+/Windows/SystemApps/Microsoft.Windows.AugLoop.CBS_8wekyb3d8bbwe
+/Windows/SystemApps/Microsoft.Windows.CloudExperienceHost_cw5n1h2txyewy
+/Windows/SystemApps/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy
+/Windows/SystemApps/Microsoft.Windows.ContentDeliveryManager_cw5n1h2txyewy/Experiences/SubscribedContent
+/Windows/SystemApps/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy
+/Windows/SystemApps/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/Assets
+/Windows/SystemApps/Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy/pris
+/Windows/SystemApps/Microsoft.WindowsAppRuntime.vNext.CBS_8wekyb3d8bbwe
+/Windows/SystemApps/Microsoft.WindowsAppRuntime.vNext.CBS_8wekyb3d8bbwe/en-US
+/Windows/SystemApps/Microsoft.WindowsAppRuntime.vNext.CBS_8wekyb3d8bbwe/Microsoft.UI.Xaml
+/Windows/SystemApps/Microsoft.WindowsAppRuntime.vNext.CBS_8wekyb3d8bbwe/Microsoft.UI.Xaml/Assets
+/Windows/SystemApps/MicrosoftWindows.Client.CBS_cw5n1h2txyewy
+/Windows/SystemApps/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/Cortana.UI
+/Windows/SystemApps/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/Cortana.UI/Assets
+/Windows/SystemApps/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/Cortana.UI/Assets/App
+/Windows/SystemApps/MicrosoftWindows.Client.CBS_cw5n1h2txyewy/Cortana.UI/cache/WV2Local
+/Windows/SystemApps/MicrosoftWindows.Client.Core_cw5n1h2txyewy
+/Windows/SystemApps/MicrosoftWindows.Client.Core_cw5n1h2txyewy/SystemTray
+/Windows/SystemApps/MicrosoftWindows.Client.Core_cw5n1h2txyewy/SystemTray/Assets
+/Windows/SystemApps/MicrosoftWindows.Client.CoreAI_cw5n1h2txyewy
+/Windows/SystemApps/MicrosoftWindows.Client.FileExp_cw5n1h2txyewy
+/Windows/SystemApps/MicrosoftWindows.Client.OOBE_cw5n1h2txyewy
+/Windows/SystemApps/Shared
+/Windows/SystemApps/SxS
+/Windows/SystemApps/SxS/MicrosoftWindows.54792954.Filons_cw5n1h2txyewy
+/Windows/SystemApps/SxS/MicrosoftWindows.54792954.Filons_cw5n1h2txyewy/FileExplorerExtensions
+/Windows/SystemApps/SxS/MicrosoftWindows.54792954.Filons_cw5n1h2txyewy/FileExplorerExtensions/Assets
+/Windows/SystemApps/SxS/MicrosoftWindows.54792954.Filons_cw5n1h2txyewy/FileExplorerExtensions/Assets/images
+/Windows/SystemApps/SxS/MicrosoftWindows.54792954.Filons_cw5n1h2txyewy/FileExplorerExtensions/Assets/images/contrast-standard
+/Windows/SystemApps/SxS/MicrosoftWindows.54792954.Filons_cw5n1h2txyewy/FileExplorerExtensions/Assets/images/contrast-standard/theme-light
+/Windows/SystemResources
+/Windows/SystemResources/ShellComponents
+/Windows/SystemResources/ShellComponents/pris
+/Windows/SystemResources/Windows.UI.BioFeedback
+/Windows/SystemResources/Windows.UI.BioFeedback/pris
+/Windows/SystemResources/Windows.UI.ControlCenter
+/Windows/SystemResources/Windows.UI.ControlCenter/pris
+/Windows/SystemResources/Windows.UI.Cred
+/Windows/SystemResources/Windows.UI.Cred/pris
+/Windows/SystemResources/Windows.UI.Logon
+/Windows/SystemResources/Windows.UI.Logon/pris
+/Windows/SystemResources/Windows.UI.SettingsAppThreshold
+/Windows/SystemResources/Windows.UI.SettingsAppThreshold/pris
+/Windows/SystemResources/Windows.UI.SettingsHandlers-nt
+/Windows/SystemResources/Windows.UI.SettingsHandlers-nt/pris
+/Windows/SystemResources/Windows.UI.ShellCommon
+/Windows/SystemResources/Windows.UI.ShellCommon/pris
+/Windows/SystemResources/Windows.UI.TaskManager
+/Windows/SystemResources/Windows.UI.TaskManager/pris
+/Windows/SystemTemp
+/Windows/Tasks
+/Windows/Temp
+/Windows/UUS
+/Windows/UUS/amd64
+/Windows/UUS/Packages
+/Windows/UUS/Packages/Preview
+/Windows/Web
+/Windows/Web/4K
+/Windows/Web/4K/Wallpaper
+/Windows/Web/4K/Wallpaper/Windows
+/Windows/Web/Wallpaper
+/Windows/Web/Wallpaper/Spotlight
+/Windows/Web/Wallpaper/ThemeA
+/Windows/Web/Wallpaper/ThemeB
+/Windows/Web/Wallpaper/ThemeC
+/Windows/Web/Wallpaper/ThemeD
+/Windows/Web/Wallpaper/Windows
+/Windows/WinSxS
+/Windows/WinSxS/amd64_microsoft.windows.c..-controls.resources_6595b64144ccf1df_6.0.26100.1591_en-us_541af4fe0fd3faf0
+/Windows/WinSxS/amd64_microsoft.windows.common-controls_6595b64144ccf1df_5.82.26100.5074_none_87eb64a37a300c6e
+/Windows/WinSxS/amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.5074_none_3e0d6f78e32fd63f
+/Windows/WinSxS/amd64_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.26100.5074_none_6ef8625e3dc2500d
+/Windows/WinSxS/Backup
+/Windows/WinSxS/FileMaps
+/Windows/WinSxS/Manifests

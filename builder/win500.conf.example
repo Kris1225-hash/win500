@@ -1,0 +1,32 @@
+# win500 builder config. copy to builder/win500.conf (or pass -c FILE).
+
+# --- ISOs (Proxmox volume ids)
+WIN_ISO="local:iso/Win11_25H2_English_x64.iso"   # stock Windows 11 25H2 ISO (tested: build 26200.6584)
+VIRTIO_ISO="local:iso/virtio-win.iso"            # virtio-win ISO, only for the QEMU guest agent during the build
+ISO_STORE="local"                                # storage (content: iso) where the unattend ISO gets written
+
+# --- VMs
+BENCH_VMID=500        # full Windows 11 the slim image is cut from (40G thin disk, ~23G used)
+TARGET_VMID=501       # the result: Windows 11 in a 476MiB disk (raw)
+COMPACT_VMID=502      # optional CompactOS copy (leave empty to skip)
+DISK_STORE="local-lvm"  # where VM disks go (any storage that can hold raw images)
+BRIDGE="vmbr0"          # network bridge (the slim image has the e1000e driver; the VMs use e1000e)
+
+# --- scratch space: ~2GB (WIM captures + a qcow2 overlay of the bench). put it on a big disk.
+WORK=/var/tmp/win500
+
+# --- the Windows account (local admin, autologon)
+WUSER=win500
+WPASS=win500
+COMPUTER=WIN500-PC     # must differ from WUSER, or the account silently ends up a standard user
+TIMEZONE="UTC"                 # Windows time zone id, e.g. "GMT Standard Time", "Pacific Standard Time"
+KEYBOARD="0409:00000409"       # input locale (0809:00000809 = UK)
+LOCALE="en-US"                 # system/user locale (UI language is whatever the ISO is)
+EDITION="Windows 11 Pro"       # /IMAGE/NAME in install.wim; the manifest was recorded on Pro
+PRODUCT_KEY="W269N-WFGWX-YVC9B-4J6C9-T83GX"   # public KMS client setup key for Pro (installs, does not activate)
+
+# --- sizes
+DISK_MIB=476          # final disk (476MiB = 499,122,176 bytes)
+ESP_MIB=4             # FAT16 ESP (the trimmed ESP content is ~3.5MB)
+WORK_MIB=2048         # work disk used during finalize
+BENCH_GB=40

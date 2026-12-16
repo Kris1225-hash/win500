@@ -1,0 +1,9 @@
+/Program Files/Qemu-ga
+/Users/{USER}/AppData/Roaming/Microsoft/Protect
+/Users/{USER}/AppData/Roaming/Microsoft/Crypto/Keys
+/Users/{USER}/AppData/Local/Microsoft/Credentials
+/Users/{USER}/AppData/Local/Microsoft/Vault
+/Windows/System32/Microsoft/Protect
+/Windows/System32/config/systemprofile/AppData/Local/Microsoft/Credentials
+/ProgramData/Microsoft/Crypto/RSA/MachineKeys
+/ProgramData/Microsoft/Vault

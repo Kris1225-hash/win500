@@ -1,0 +1,7 @@
+builder/win500.conf
+build/
+*.exe
+*.res
+*.wim
+*.qcow2
+__pycache__/

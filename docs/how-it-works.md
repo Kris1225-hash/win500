@@ -170,7 +170,9 @@ A slim image that boots fine and then fills itself up isn't done. On first boot:
   existing reserve survives the policy change.
 - **ETW autologgers** (DiagTrack up to 32 MB, NetCore 22 MB, ReadyBoot 20 MB, ...) →
   `Start=0` for 14 of them; leftover `.etl` files are deleted in cleanup.
-- event logs capped at 1 MB, WER off, Prefetch/ReadyBoot cleared.
+- **no pagefile** (`PagingFiles` empty, `SwapfileControl=0`): an automatic pagefile on a 476 MiB
+  disk would take whatever is free at boot
+- event logs capped at 1 MB, WER off, Prefetch/ReadyBoot cleared, PcaSvc disabled.
 
 ## 7. Repack and verify
 

@@ -39,11 +39,13 @@ def load(name):
 
 SXS = re.compile(r'_([0-9a-f]{16})_(\d+\.\d+\.\d+\.\d+)_([a-z0-9-]+)_([0-9a-f]{16})')
 INF = re.compile(r'(\.inf_[a-z0-9]+_)[0-9a-f]{16}')
+APPX = re.compile(r'(/windowsapps/[^/_]+)_\d+(\.\d+){3}_([a-z0-9]+)_')   # appx package folders: name_version_arch_..._publisherid
 MGUID = re.compile(r'(/[0-9a-f]{32})_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')   # crypto key files: <container hash>_<machine guid>
 def fuzz(p):
     p = p.lower()
     p = SXS.sub(r'_\1_*_\3_*', p)
     p = MGUID.sub(r'\1_*', p)
+    p = APPX.sub(r'\1_*_\3_', p)
     return INF.sub(r'\1*', p)
 
 # --- index the bench (files, junctions, dirs)

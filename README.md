@@ -11,19 +11,22 @@ Panel and Notepad. The whole virtual disk, EFI partition included, is **499,122,
 | NTFS used, freshly built | **416.4 MB** | **208.7 MB** |
 | NTFS used after first boot, at rest | 433.0 MB | 225.4 MB |
 | free while running (what Windows reports) | ~23 MB | ~226 MB |
+| **rebuilt from a stock ISO by `builder/win500`**: fresh / at rest | 415.5 / 431.1 MB | 209.6 / 225.3 MB |
 
 Stock 25H2 takes **22.55 GB** of plain file data once CompactOS is off. That's about
 1265 files kept out of ~134,000.
 
 ![win500 desktop](docs/img/desktop.png)
 
+![the w5 apps: explorer, Task Manager, Control Panel, winver, regedit, cmd](docs/img/apps.png)
+
 It's built by a script, `builder/win500`, that runs on a **Proxmox VE** host. You give it a
 stock Windows 11 ISO and get a VM back:
 
 ```
-win500 bench     # unattended install of a full Windows 11 "bench" VM + prep       (~40 min)
-win500 build     # cut the bench down to the manifest, fix the registry, repack     (~25 min)
-win500 compact   # optional CompactOS copy                                         (~10 min)
+win500 bench     # unattended install of a full Windows 11 "bench" VM + prep       (~20 min)
+win500 build     # cut the bench down to the manifest, fix the registry, repack     (~4 min)
+win500 compact   # optional CompactOS copy                                         (~5 min)
 ```
 
 No Microsoft files are in this repository. Everything Windows comes from your own ISO
@@ -52,7 +55,7 @@ at build time, including the icons of the replacement apps.
 
 ## Quick start
 
-On a Proxmox VE 9 host (8 should work too):
+On a Proxmox VE host (tested on 9.3):
 
 ```sh
 apt install wimtools ntfs-3g gdisk dosfstools genisoimage python3-hivex python3-pefile python3-pil mingw-w64 make

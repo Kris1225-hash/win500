@@ -3,14 +3,15 @@
 #
 # usage: win500 [-c CONFIG] COMMAND
 #   check     check host tools, config, ISOs and VM ids
-#   bench     create + unattended-install + prep the bench VM (full Windows 11)   ~30-60 min
+#   bench     create + unattended-install + prep the bench VM (full Windows 11)   ~20 min
 #   shell     compile the w5shell apps (icons are taken from the bench)           ~10 s
-#   build     bench -> slim disk on TARGET_VMID: prune, finalize, verify, repack  ~30 min
-#   compact   CompactOS copy of the final disk on COMPACT_VMID (bench = compressor) ~10 min
+#   build     bench -> slim disk on TARGET_VMID: prune, finalize, verify, repack  ~4 min
+#   compact   CompactOS copy of the final disk on COMPACT_VMID (bench = compressor) ~5 min
 #   all       bench + shell + build + compact
 #   size      disk / NTFS usage of the target and compact VMs
 #
 # config: builder/win500.conf (copy win500.conf.example). Every stage logs to $WORK/logs.
+{ # the whole script is one block: bash parses it before running, so editing it mid-build is safe
 set -eE -o pipefail
 HERE=$(cd "$(dirname "$(readlink -f "$0")")" && pwd); REPO=$(dirname "$HERE"); LIB=$HERE/lib; GUEST=$HERE/guest
 CONF=$HERE/win500.conf
@@ -289,6 +290,7 @@ cmd_build() {
   loop T "$WD"; ntfs rw "${T}p2" "$TGT"
   local S32=$TGT/Windows/System32
   rm -rf "$TGT/Program Files/Qemu-ga" "$TGT/Program Files/Spice Agent"
+  rm -f "$TGT/pagefile.sys" "$TGT/swapfile.sys" "$TGT/hiberfil.sys"
   find "$S32/LogFiles" "$S32/WDI/LogFiles" "$S32/SleepStudy" "$S32/drivers/DriverData/LogFiles" -type f -name '*.etl*' -delete 2>/dev/null || true
   rm -rf "$TGT/Windows/Prefetch/ReadyBoot" 2>/dev/null || true
   find "$S32/config" "$TGT/Windows/ServiceProfiles" "$TGT/Users" -type f \( -name '*.TM.blf' -o -name '*.regtrans-ms' \) -delete 2>/dev/null || true
@@ -342,6 +344,10 @@ for %%V in (opennewwindow) do reg add "HKU\\${SID}_Classes\\Folder\\shell\\%%V\\
 reg add "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ReserveManager" /v ShippedWithReserves /t REG_DWORD /d 0 /f
 reg add "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ReserveManager" /v PassedPolicy /t REG_DWORD /d 0 /f
 for %%L in (Diagtrack-Listener LwtNetLog NetCore RadioMgr ReadyBoot WdiContextLog WiFiSession Microsoft-Windows-Rdp-Graphics-RdpIdd-Trace NtfsLog ReFSLog DefenderApiLogger DefenderAuditLogger CimFSUnionFS-Filter DiagLog) do reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\%%L" /v Start /t REG_DWORD /d 0 /f
+reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v PagingFiles /t REG_MULTI_SZ /d "" /f
+reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v SwapfileControl /t REG_DWORD /d 0 /f
+reg delete "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management" /v ExistingPageFiles /f 2>nul
+reg add "HKLM\\SYSTEM\\CurrentControlSet\\Services\\PcaSvc" /v Start /t REG_DWORD /d 4 /f
 for %%L in (Application System Security Setup) do reg add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\EventLog\\%%L" /v MaxSize /t REG_DWORD /d 1024 /f
 del /f /q "C:\\Users\\$WUSER\\AppData\\Local\\Microsoft\\WindowsApps\\notepad.exe" "C:\\Users\\Public\\Desktop\\Microsoft Edge.lnk" 2>nul
 reg query HKLM\\DRIVERS >nul 2>nul || reg load HKLM\\DRIVERS C:\\Windows\\System32\\config\\DRIVERS
@@ -443,11 +449,11 @@ cmd_compact() {
   qm start "$BENCH_VMID"
   local rc=0
   waitqga "$BENCH_VMID" 900 || rc=1
-  [ $rc = 0 ] && { gps "$BENCH_VMID" 3600 "$GUEST/compact.ps1" 2>&1 | tee "$WORK/logs/compact.log" | grep -E 'before|after|COMPACT' || true; }
+  [ $rc = 0 ] && { gps "$BENCH_VMID" 3600 "$GUEST/compact.ps1" 2>&1 | tee "$WORK/logs/compact-guest.log" | grep -E 'before|after|COMPACT' || true; }
   vmstop "$BENCH_VMID"
   qm set "$BENCH_VMID" --delete sata2 >/dev/null
   sgdisk -U "$DISK_GUID" -u 1:"$ESP_GUID" -u 2:"$OS_GUID" "$CD" >/dev/null
-  grep -q "COMPACT OK" "$WORK/logs/compact.log" 2>/dev/null || { pvesm free "$CV" >/dev/null; die "compaction failed (see $WORK/logs/compact.log)"; }
+  grep -q "COMPACT OK" "$WORK/logs/compact-guest.log" 2>/dev/null || { pvesm free "$CV" >/dev/null; die "compaction failed (see $WORK/logs/compact-guest.log)"; }
   qm set "$COMPACT_VMID" --sata0 "$CV,cache=unsafe,discard=on" >/dev/null
   [ -n "$OLD" ] && unlink_vol "$COMPACT_VMID" "$OLD"
   log "COMPACT DONE: VM $COMPACT_VMID"
@@ -475,3 +481,4 @@ case $CMD in
   all)     cmd_check; cmd_bench; cmd_shell; cmd_build; [ -n "$COMPACT_VMID" ] && cmd_compact; cmd_size;;
   *)       die "unknown command '$CMD' (try: win500 help)";;
 esac
+}; exit

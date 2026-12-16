@@ -78,6 +78,15 @@ the builder or the test harness.
   only runs `HKLM\RunOnce` (where the first-logon commands live) for admins, so the guest
   agent never got installed and nothing said why. `win500 check` refuses that config now.
 
+- **A hand-made bench hides hand-made tweaks.** The original bench had its pagefile turned off at
+  some point, and that never got written down. The builder's fresh bench kept the automatic
+  pagefile, and only a registry diff between the old and the new image caught it (a 476 MiB
+  disk with an automatic pagefile fills itself at boot). Everything the image depends on is
+  now set in `fin.cmd`, not left to the bench's history. Diffing a rebuild against the
+  known-good image is worth the ten minutes.
+- **Don't edit a bash script while it runs.** bash reads the file as it goes, and a run died
+  with a "syntax error" in a line that didn't exist yet when it started. The builder is now
+  one `{ … }` block, which bash parses completely before running.
 - Big temp files (WIMs, CSV traces) go on a big disk, **not** `/var/tmp` on a small root
   filesystem (that filled a Proxmox root to 100% once).
 - `nohup … &` inside a non-interactive tool call gets killed with the call. Use a real

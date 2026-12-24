@@ -132,9 +132,12 @@ def main_qm(a):
         waitstop(i, 30) or fail("VM %s did not stop" % i)
     elif sub == "shutdown":
         t = int(opts(a).get("timeout", 60)) * SLOW
+        # the VM can be gone before it answers, so errors here mean nothing: only waitstop decides
         try: qga(i, "guest-shutdown")
-        except OSError as e:                      # no answer after the command is normal, no agent means ACPI
-            if c.get("agent", "0") == "0" or not isinstance(e, TimeoutError): qmp(i, "system_powerdown")
+        except TimeoutError: pass                 # no answer to this command is normal
+        except (OSError, ValueError):             # no agent: ACPI
+            try: qmp(i, "system_powerdown")
+            except (OSError, ValueError): pass
         waitstop(i, t) or fail("shutdown timed out")
     elif sub == "reboot":
         try: qga(i, "guest-shutdown", mode="reboot")

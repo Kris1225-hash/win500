@@ -1,13 +1,14 @@
 # Guide: building win500 yourself
 
-This walks through a complete build on a Proxmox VE host, from a stock ISO to the 476 MiB
+This walks through a complete build, on a Proxmox VE host or any Linux with QEMU, from a stock ISO to the 476 MiB
 VM. It covers what each stage does, roughly how long it takes, what the log should look
 like, and what to do when it doesn't. Every stage logs to `$WORK/logs/<stage>.log`.
 
 ## 1. What you need
 
-**Host**: Proxmox VE (tested on 9.3), root shell. The builder uses `qm`, `pvesm`
-and the PVE perl modules, so it has to run on the Proxmox host itself.
+**Host**: Proxmox VE (tested on 9.3), or [any other Linux](#any-other-linux) with QEMU. Root
+shell either way (loop devices, mounts). On Proxmox the builder uses `qm`, `pvesm` and the PVE
+perl modules, so it has to run on the host itself.
 
 **Packages**:
 
@@ -18,6 +19,27 @@ apt install wimtools ntfs-3g gdisk dosfstools genisoimage \
 
 `qemu-img`/`qemu-nbd` come with Proxmox. The `nbd` kernel module is used for a
 copy-on-write view of the bench disk.
+
+### Any other Linux
+
+If there's no `qm`, the builder drives QEMU itself (`builder/lib/vmhost.py`). Extra packages:
+
+| distro | packages |
+|---|---|
+| Debian, Ubuntu | the list above + `qemu-system-x86 qemu-utils ovmf mtools` |
+| Fedora | `qemu-system-x86 qemu-img edk2-ovmf mtools wimlib-utils ntfs-3g ntfsprogs gdisk dosfstools genisoimage python3-hivex python3-pefile python3-pillow mingw64-gcc make` |
+| Arch | `qemu-full edk2-ovmf mtools wimlib ntfs-3g gptfdisk dosfstools cdrtools hivex python-pefile python-pillow mingw-w64-gcc make` |
+
+What's different from Proxmox:
+- `WIN_ISO` and `VIRTIO_ISO` are plain file paths. `DISK_STORE` and `ISO_STORE` can be anything:
+  VMs, disks (sparse raw files) and generated ISOs live in `$WORK/vms`, so `WORK` needs ~30 GB
+- the VM ids are just names. The console is VNC on `127.0.0.1`, port 5900 + VM id
+- `BRIDGE` is used if it exists (needs `qemu-bridge-helper` set up), otherwise the VMs get NAT
+- `win500 start 501`, `stop 501` and `destroy 501` do what the Proxmox buttons would. The raw disk
+  is `$WORK/vms/images/vm-501-disk-*.raw`, if you'd rather boot it in something else (UEFI, SATA, e1000e)
+- no snapshots. The builder says so and carries on
+- without `/dev/kvm` it still works, emulated: every timeout gets longer and so does everything else
+- OVMF is looked up in the usual places. Set `OVMF_CODE` and `OVMF_VARS` if yours isn't found
 
 **Space**:
 - VM storage (`DISK_STORE`): the bench is a 40 GB disk with ~23 GB used (thin storage
@@ -199,9 +221,35 @@ COMPACT OK
 "before/after" is what Windows counts, and the last line is what ntfs-3g counts. The file count is low
 because ntfs-3g doesn't list WOF-compressed files as regular files.
 
+### `win500 cdrw`: an ISO that runs from RAM (optional)
+
+Needs a finished `build`, the bench, `7z` (`7zip`, older Debian: `p7zip-full`) and `oscdimg.exe` from the
+Windows ADK ("Deployment Tools", the amd64 one). Set `OSCDIMG` to its path. `build` and `all`
+ask for it at the end when they run in a terminal:
+
+```
+build finished. want it on something that runs from RAM?
+  1) win500 ISO
+  2) CD/DVD (makes the ISO, then burns it)
+  enter) no, just the VM
+```
+
+```
+[win500 02:45:00] taking the boot files and WinPE's drivers from the ISO
+ramhive: 1280 files (184 MB) from boot.wim, 200 driver services back on, 512 MB scratch
+[win500 02:46:00] boot.wim: 205874123 bytes, disc tree: 244400715 bytes
+[win500 02:46:29] running oscdimg in the bench
+CDRW OK
+isocheck: 232503296 bytes, 501.5 MB below the limit, boots BIOS + UEFI
+[win500 02:47:20] CDRW DONE: /mnt/hdd/win500-cdrw/work/win500-cdrw.iso
+```
+
+`win500 burn` writes it to the drive in `BURNER` with `xorriso` and reads it back. It erases the disc,
+so it wants you to type `burn` first.
+
 ## 7. Check it by hand
 
-Start the VM and open the console. These are the things that broke at some point without any
+Start the VM (without Proxmox: `win500 start 501`) and open the console. These are the things that broke at some point without any
 screenshot showing it:
 
 - [ ] it boots to the w5shell desktop without asking for a password

@@ -2,7 +2,7 @@
 # qgaput.py VMID localfile 'C:\\guest\\path'  -- chunked upload via raw QGA socket
 import socket,json,sys,base64,os
 vmid,src,dst=sys.argv[1:4]
-s=socket.socket(socket.AF_UNIX); s.connect("/var/run/qemu-server/%s.qga"%vmid); f=s.makefile("rwb")
+s=socket.socket(socket.AF_UNIX); s.connect(os.environ.get("QGA_SOCK","/var/run/qemu-server/%s.qga")%vmid); f=s.makefile("rwb")
 def cmd(ex,**a):
     f.write(json.dumps({"execute":ex,"arguments":a} if a else {"execute":ex}).encode()+b"\n"); f.flush()
     while True:

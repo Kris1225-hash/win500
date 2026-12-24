@@ -20,13 +20,14 @@ Stock 25H2 takes **22.55 GB** of plain file data once CompactOS is off. That's a
 
 ![the w5 apps: explorer, Task Manager, Control Panel, winver, regedit, cmd](docs/img/apps.png)
 
-It's built by a script, `builder/win500`, that runs on a **Proxmox VE** host. You give it a
-stock Windows 11 ISO and get a VM back:
+It's built by a script, `builder/win500`, that runs on any Linux with QEMU, or on a
+**Proxmox VE** host. You give it a stock Windows 11 ISO and get a VM back:
 
 ```
 win500 bench     # unattended install of a full Windows 11 "bench" VM + prep       (~20 min)
 win500 build     # cut the bench down to the manifest, fix the registry, repack     (~4 min)
 win500 compact   # optional CompactOS copy                                         (~5 min)
+win500 cdrw      # optional 233 MB ISO that runs the whole thing from RAM          (~3 min)
 ```
 
 No Microsoft files are in this repository. Everything Windows comes from your own ISO
@@ -44,6 +45,14 @@ at build time, including the icons of the replacement apps.
 - networking: DHCP, DNS (`getaddrinfo`, not only `nslookup`), the e1000e driver
 - clean ACPI shutdown from Proxmox
 
+## From a CD, in RAM
+
+`win500 cdrw` turns the finished system into a bootable ISO (BIOS + UEFI, Secure Boot too) that has to
+fit a 700 MB CD-RW, or the build fails. It's 233 MB. The same Windows, same desktop, no disk: it loads into
+a ramdisk, every write stays in RAM, and a reboot forgets everything. 1 GB of RAM is enough to
+boot. After `build` the builder asks if you want it, and can burn it too. Limits and how it
+works: [docs/how-it-works.md §9](docs/how-it-works.md#9-booting-from-a-cd-into-ram).
+
 ## What doesn't (by design)
 
 - **no Windows Update** (no servicing stack, no CBS, no WinSxS payloads), no Store, no UWP apps, no Edge
@@ -55,7 +64,8 @@ at build time, including the icons of the replacement apps.
 
 ## Quick start
 
-On a Proxmox VE host (tested on 9.3):
+On Proxmox VE (tested on 9.3), or any Linux with QEMU (add `qemu-system-x86 qemu-utils ovmf`;
+other distros: [package names](docs/guide.md#any-other-linux)):
 
 ```sh
 apt install wimtools ntfs-3g gdisk dosfstools genisoimage python3-hivex python3-pefile python3-pil mingw-w64 make
@@ -96,7 +106,7 @@ The mistakes made along the way are in [docs/lessons.md](docs/lessons.md). There
 ## Repository layout
 
 ```
-builder/win500             the builder (bash, Proxmox VE)
+builder/win500             the builder (bash; Proxmox VE or plain QEMU)
 builder/win500.conf.example
 builder/lib/               python helpers: manifest resolver, pruning, catalog cover, registry tools, .mun/cursor slimming
 builder/guest/             autounattend template, bench prep + CompactOS scripts (run inside Windows)

@@ -5,3 +5,4 @@ build/
 *.wim
 *.qcow2
 __pycache__/
+*.iso

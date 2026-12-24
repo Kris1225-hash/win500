@@ -1,6 +1,6 @@
 # win500 builder config. copy to builder/win500.conf (or pass -c FILE).
 
-# --- ISOs (Proxmox volume ids)
+# --- ISOs: Proxmox volume ids. without Proxmox: file paths (/home/me/Win11.iso)
 WIN_ISO="local:iso/Win11_25H2_English_x64.iso"   # stock Windows 11 25H2 ISO (tested: build 26200.6584)
 VIRTIO_ISO="local:iso/virtio-win.iso"            # virtio-win ISO, only for the QEMU guest agent during the build
 ISO_STORE="local"                                # storage (content: iso) where the unattend ISO gets written
@@ -30,3 +30,9 @@ DISK_MIB=476          # final disk (476MiB = 499,122,176 bytes)
 ESP_MIB=4             # FAT16 ESP (the trimmed ESP content is ~3.5MB)
 WORK_MIB=2048         # work disk used during finalize
 BENCH_GB=40
+
+# --- ISO that runs from RAM (only for 'win500 cdrw' / 'burn')
+OSCDIMG=""            # host path of oscdimg.exe from your Windows ADK (Deployment Tools, amd64)
+#CDRW_ISO=$WORK/win500-cdrw.iso   # where the ISO goes
+#CDRW_SCRATCH_MB=512              # how much can be written before C: is full. all of it is RAM
+#BURNER=/dev/sr0                  # disc drive for 'win500 burn'

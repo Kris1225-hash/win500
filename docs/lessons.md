@@ -70,6 +70,12 @@ the builder or the test harness.
 - **Windows' runtime free space ≠ ntfs-3g's free space** (MFT zone, etc.). Expect ~40 MB
   less free while running than `df` says at rest.
 
+- **Booted as WinPE without a setup command, Windows restarts within seconds.** No bugcheck, no message:
+  it just looks like a boot loop. Found by accident, because the debug image had a
+  `cmd.exe` in `Setup\CmdLine` and that one reached the desktop.
+- **Putting a driver's `.sys` back isn't enough.** The build disables services whose file is gone. A USB
+  keyboard got detected, installed and bound to `kbdhid`, and did nothing: `Start` was still 4.
+
 ## The builder / environment
 
 - **A local account named like the computer never becomes an admin.** The builder's first

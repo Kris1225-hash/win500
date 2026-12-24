@@ -190,3 +190,32 @@ GUIDs so Windows doesn't see a signature collision. It then runs `compact /c /s 
 it restores the GUIDs. 416 MB → **209 MB**.
 
 Writing WOF-compressed files needs Windows: ntfs-3g can read them but not write them.
+
+## 9. Booting from a CD into RAM
+
+`win500 cdrw` makes an ISO of the final disk. The question was whether the full image can boot
+from a ramdisk or whether it takes a WinPE with the w5 apps on top. It can, but not as is:
+
+| what's missing in the image | what `cdrw` does |
+|---|---|
+| `wimfsf.sys` (shows a WIM as a volume) and `fbwf.sys` (keeps writes in RAM). A full Windows never has them, only WinPE does | taken from `sources/boot.wim` on your own ISO |
+| `ramdisk.sys`, and `winload.exe` for BIOS machines | same place. The build prunes them, a UEFI disk install doesn't need them |
+| a boot entry | the ISO's own setup BCDs, which already load `\sources\boot.wim` into a ramdisk |
+| the WinPE flag. Without it the kernel stops with `RAMDISK_BOOT_INITIALIZATION_FAILED` (tested) | stays on. It makes Windows restart right after boot if there's no setup command, so `Setup\CmdLine` is a `reg add` that says setup is over. Then autologon runs like on disk |
+| drive `C:`. WinPE boots as `X:` | that's one value, `Control\SystemBootDriveLetter`. win500's stays 67 (`C`), so no path in the registry has to change |
+| drivers for any other machine. The build keeps those of the build VM, and there's no `drvinst.exe` | WinPE's driver store, INFs and DriverDatabase go back in, and the ~200 driver services that were disabled for having no `.sys` go back on |
+
+All of that happens on a copy (`builder/lib/ramhive.py`); the VM's disk is only read. `boot.wim`
+is LZX, 206 MB. bootmgr loads it into RAM whole, so the disc isn't needed after that. The ISO is
+made by `oscdimg.exe`, a Windows program, so the bench runs it on a staging disk.
+`isocheck.py` then checks the size (at most 700 MiB, 734,003,200 bytes) and that the boot
+catalog has both a BIOS and a UEFI entry.
+
+**Nothing persists**: writes go to a 512 MB RAM overlay (`CDRW_SCRATCH_MB`). The PC's own disks stay
+offline (`SanPolicy` 3) and get no drive letters.
+
+**Limits**
+- network only works with the NIC of the build VM (e1000e in the same PCI slot). Another one gets its
+  driver, but never an address: the network setup service isn't in the image, and adding
+  WinPE's wasn't enough
+- display is the basic driver, sound doesn't exist, same as on disk

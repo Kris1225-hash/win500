@@ -539,7 +539,7 @@ cmd_cdrw() {
   rm -f "$R"/boot/{bootfix.bin,bootsect.exe,memtest.exe} "$R"/efi/microsoft/boot/{memtest.efi,cdboot*.efi,efisys*.bin}   # bootfix = that prompt on BIOS
   python3 "$LIB/rambcd.py" "$R/boot/bcd" "$R/efi/microsoft/boot/bcd"
   WIMLIB_IMAGEX_IGNORE_CASE=1 wimlib-imagex extract "$C/iso-boot.wim" 1 --dest-dir="$PE" --no-acls --no-attributes --preserve-dir-structure \
-    /Windows/INF /Windows/System32/{config/SYSTEM,Boot/winload.exe,Boot/winload.efi,drivers,DriverStore/FileRepository,drvinst.exe,drvstore.dll,devrtl.dll,spinf.dll,newdev.dll,devobj.dll} \
+    /Windows/INF /Windows/System32/{config/SYSTEM,Boot/winload.exe,Boot/winload.efi,drivers,DriverStore/FileRepository,drvinst.exe,drvstore.dll,devrtl.dll,spinf.dll,newdev.dll,devobj.dll,nci.dll,netcfgx.dll,NetSetupApi.dll,NetSetupEngine.dll,NetSetupShim.dll,NetSetupSvc.dll} \
     > "$WORK/logs/cdrw-wim.log" 2>&1 || die "boot.wim is missing files (see $WORK/logs/cdrw-wim.log)"
   rm -f "$C/iso-boot.wim"
 

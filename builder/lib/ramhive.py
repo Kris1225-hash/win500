@@ -8,6 +8,9 @@ Copies the ramdisk stack's keys from the SYSTEM hive of the ISO's own boot.wim (
 and then sets
   SystemBootDriveLetter 'C'   WinPE uses X:, win500's registry and profile are full of C:\\
   FBWF scratch size           how much can be written before the "disk" is full
+  Setup\\CmdLine              booted as WinPE (which a ramdisk boot has to be, see docs), Windows restarts
+                              right away if there is no setup command. This one just says setup is
+                              over, and then the normal autologon goes ahead
   SanPolicy / NoAutoMount     the machine's own disks stay offline, nothing gets written to them by accident
 """
 import struct, sys
@@ -52,5 +55,9 @@ if md is not None: h.node_delete_child(md)
 dword(CS + "\\Services\\FBWF", "WinPECacheThreshold", mb)
 dword(CS + "\\Services\\partmgr\\Parameters", "SanPolicy", 3)
 dword(CS + "\\Services\\mountmgr", "NoAutoMount", 1)
+cmd = r"reg.exe add HKLM\SYSTEM\Setup /v SetupType /t REG_DWORD /d 0 /f"
+h.node_set_value(find(h, "Setup"), {"key": "CmdLine", "t": 1, "value": (cmd + "\0").encode("utf-16-le")})
+dword("Setup", "SetupType", 2)
+dword("Setup", "SystemSetupInProgress", 0)         # 1 works too, but holds back services: 98 s to the desktop instead of 35
 h.commit(path)
 print("ramhive: %d keys copied from boot.wim, C:, %d MB scratch, local disks offline" % (len(keys), mb))

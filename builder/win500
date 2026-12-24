@@ -217,6 +217,7 @@ cmd_check() {
   [ ${#COMPUTER} -le 15 ] || { warn "COMPUTER must be at most 15 characters"; ok=0; }
   for id in $BENCH_VMID $TARGET_VMID $COMPACT_VMID; do
     exists "$id" && ! owned "$id" && { warn "VM $id exists and is not a builder VM"; ok=0; }
+    [ -z "$VMDIR" ] && pct status "$id" >/dev/null 2>&1 && { warn "id $id is a container, pick another one"; ok=0; }
   done
   df -B1G --output=avail "$WORK" | awk 'NR==2 && $1<4{print "warning: less than 4GB free in WORK"}'
   [ $ok = 1 ] && log "check ok (bench $BENCH_VMID, target $TARGET_VMID${COMPACT_VMID:+, compact $COMPACT_VMID}, disks on $DISK_STORE, work dir $WORK)" || die "check failed"

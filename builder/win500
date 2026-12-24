@@ -1,5 +1,5 @@
 #!/bin/bash
-# win500 - Windows 11 in a 476MiB disk, built on a Proxmox VE host from a stock Windows 11 ISO.
+# win500 - Windows 11 in a 476MiB disk, built from a stock Windows 11 ISO.
 #
 # usage: win500 [-c CONFIG] COMMAND
 #   check     check host tools, config, ISOs and VM ids
@@ -8,6 +8,8 @@
 #   build     bench -> slim disk on TARGET_VMID: prune, finalize, verify, repack  ~4 min
 #   compact   CompactOS copy of the final disk on COMPACT_VMID (bench = compressor) ~5 min
 #   all       bench + shell + build + compact
+#   cdrw      ISO of the final disk that runs from RAM, BIOS + UEFI, max 700MB   ~5 min
+#   burn      write that ISO to a CD/DVD in BURNER
 #   size      disk / NTFS usage of the target and compact VMs
 #
 # config: builder/win500.conf (copy win500.conf.example). Every stage logs to $WORK/logs.
@@ -22,15 +24,34 @@ log()  { printf '\e[1;34m[win500 %s]\e[0m %s\n' "$(date +%H:%M:%S)" "$*"; }
 warn() { printf '\e[1;33m[win500 %s] warning:\e[0m %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
 die()  { printf '\e[1;31m[win500 %s] error:\e[0m %s\n' "$(date +%H:%M:%S)" "$*" >&2; exit 1; }
 
-case $CMD in help|-h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0;; esac
+case $CMD in help|-h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0;; esac
 [ -f "$CONF" ] || die "no config at $CONF (cp $HERE/win500.conf.example $HERE/win500.conf and edit it)"
 . "$CONF"
 : "${WIN_ISO:?}" "${VIRTIO_ISO:?}" "${BENCH_VMID:?}" "${TARGET_VMID:?}" "${DISK_STORE:?}" "${ISO_STORE:?}" "${BRIDGE:?}"
 : "${WORK:=/var/tmp/win500}" "${WUSER:=win500}" "${WPASS:=win500}" "${COMPUTER:=WIN500-PC}" "${TIMEZONE:=UTC}"
 : "${KEYBOARD:=0409:00000409}" "${LOCALE:=en-US}" "${EDITION:=Windows 11 Pro}" "${PRODUCT_KEY:=W269N-WFGWX-YVC9B-4J6C9-T83GX}"
+: "${OSCDIMG:=}" "${CDRW_ISO:=$WORK/win500-cdrw.iso}" "${CDRW_SCRATCH_MB:=512}" "${BURNER:=/dev/sr0}"
 : "${DISK_MIB:=476}" "${ESP_MIB:=4}" "${WORK_MIB:=2048}" "${BENCH_GB:=40}" "${COMPACT_VMID:=}"
 MARK="win500-builder"                    # VMs carrying this in their description belong to the builder
 mkdir -p "$WORK"/{logs,mnt/src,mnt/tgt,mnt/esp}
+
+# ---------------------------------------------------------------- host: Proxmox VE, or any Linux with QEMU
+CONSOLE="Proxmox console"; SLOW=1        # guest timeouts are multiplied by this
+if ! command -v qm >/dev/null; then
+  export VMDIR=${VMDIR:-$WORK/vms} ACCEL OVMF_CODE OVMF_VARS BRIDGE
+  mkdir -p "$VMDIR"/{images,iso}
+  if [ -w /dev/kvm ]; then ACCEL=kvm; else ACCEL=tcg; SLOW=12; fi
+  [ -d "/sys/class/net/$BRIDGE/bridge" ] || BRIDGE=""        # no such bridge: user-mode NAT
+  for _d in /usr/share/{OVMF,edk2/x64,edk2/ovmf,edk2-ovmf/x64,qemu,ovmf}; do   # Debian, Arch, Fedora, ..., SUSE
+    for _n in "OVMF_CODE_4M.fd OVMF_VARS_4M.fd" "OVMF_CODE.4m.fd OVMF_VARS.4m.fd" "OVMF_CODE.fd OVMF_VARS.fd" "ovmf-x86_64-4m-code.bin ovmf-x86_64-4m-vars.bin"; do
+      [ -z "$OVMF_CODE" ] && [ -f "$_d/${_n% *}" ] && [ -f "$_d/${_n#* }" ] && { OVMF_CODE=$_d/${_n% *}; OVMF_VARS=$_d/${_n#* }; }
+    done
+  done
+  CONSOLE="console: vnc 127.0.0.1:$((5900 + BENCH_VMID))"
+  export QGA_SOCK="$VMDIR/%s/qga"
+  qm()    { python3 "$LIB/vmhost.py" qm "$@"; }
+  pvesm() { python3 "$LIB/vmhost.py" pvesm "$@"; }
+fi
 SRC=$WORK/mnt/src; TGT=$WORK/mnt/tgt; ESPM=$WORK/mnt/esp
 
 # ---------------------------------------------------------------- cleanup bookkeeping
@@ -39,7 +60,7 @@ cleanup() {
   local m l n
   for m in "${MNTS[@]}"; do mountpoint -q "$m" && { umount "$m" 2>/dev/null || umount -l "$m"; }; done
   for l in "${LOOPS[@]}"; do losetup -d "$l" 2>/dev/null || true; done
-  for n in "${NBDS[@]}"; do qemu-nbd -d "$n" >/dev/null 2>&1 || true; done
+  for n in "${NBDS[@]}"; do ovdetach "$n" >/dev/null 2>&1 || true; done
   MNTS=(); LOOPS=(); NBDS=()
 }
 trap 'printf "\e[1;31m[win500] failed (line %s): %s\e[0m\n" "$LINENO" "$BASH_COMMAND" >&2' ERR
@@ -52,7 +73,10 @@ ntfs()    { ntfs-3g -o "$1" "$2" "$3"; MNTS+=("$3"); }       # ntfs OPTS DEV DIR
 umnt()    { umount "$1"; drop MNTS "$1"; }
 
 # ---------------------------------------------------------------- proxmox helpers
-volpath() {   # activate a volume on any storage type and print its block device / file path
+volpath() {
+  if [ -n "$VMDIR" ]; then python3 "$LIB/vmhost.py" volpath "$1"; else pve_volpath "$1"; fi
+}
+pve_volpath() {   # activate a volume on any storage type and print its block device / file path
   perl -e 'use PVE::Storage; my $c=PVE::Storage::config(); eval { PVE::Storage::activate_volumes($c,[$ARGV[0]]) }; print scalar(PVE::Storage::path($c,$ARGV[0])),"\n";' "$1"
 }
 vmdisk()  { qm config "$1" | awk -v k="$2:" '$1==k{split($2,a,","); print a[1]}'; }
@@ -82,14 +106,14 @@ mkvm() {      # mkvm VMID NAME DESCR : small q35/OVMF VM without a system disk
 
 # ---------------------------------------------------------------- guest agent helpers
 waitqga() {   # waitqga VMID MAXSEC : agent must answer twice 20s apart (rides out the first-boot restart)
-  local id=$1 max=${2:-600} t=0 ok=0
+  local id=$1 max=$(( ${2:-600} * SLOW )) t=0 ok=0
   while [ $t -lt "$max" ]; do
     if qm agent "$id" ping >/dev/null 2>&1; then ok=$((ok+1)); [ $ok -ge 2 ] && return 0; else ok=0; fi
     sleep 10; t=$((t+10))
   done; return 1
 }
 waituser() {  # waituser VMID MAXSEC : someone is logged on (autologon worked)
-  local id=$1 max=${2:-240} t=0 u
+  local id=$1 max=$(( ${2:-240} * SLOW )) t=0 u
   while [ $t -lt "$max" ]; do
     u=$(qm guest cmd "$id" get-users 2>/dev/null | tr -d ' \n') || u=""
     [ -n "$u" ] && [ "$u" != "[]" ] && return 0
@@ -98,7 +122,7 @@ waituser() {  # waituser VMID MAXSEC : someone is logged on (autologon worked)
 }
 put() { python3 "$LIB/qgaput.py" "$1" "$2" "$3" >/dev/null; }    # put VMID LOCAL 'C:\guest\path'
 gx() {        # gx VMID TIMEOUT prog args... : run in the guest (async + poll), print output, return its exit code
-  local id=$1 to=$2 pid st t=0; shift 2
+  local id=$1 to=$(( $2 * SLOW )) pid st t=0; shift 2
   pid=$(qm guest exec "$id" --synchronous 0 -- "$@" | python3 -c 'import json,sys;print(json.load(sys.stdin)["pid"])')
   while :; do
     st=$(qm guest exec-status "$id" "$pid" 2>/dev/null) || st='{}'
@@ -142,12 +166,47 @@ mkdisk() {    # mkdisk VAR DEV : GPT [ESP | Windows] with the bench's GUIDs (so 
   mkntfs -Q -L Windows -p "$(sgdisk -i 2 "$dev" | awk '/First sector/{print $3}')" -H 255 -S 63 "${L}p2" >/dev/null
   printf -v "$_v" %s "$L"
 }
+espget() {    # espget PARTDEV DIR : copy an ESP's files out. mtools when the kernel has no vfat
+  if grep -qw vfat /proc/filesystems || modprobe vfat 2>/dev/null; then mnt -o ro "$1" "$ESPM"; cp -a "$ESPM" "$2"; umnt "$ESPM"
+  else mkdir -p "$2"; MTOOLS_SKIP_CHECK=1 mcopy -s -n -i "$1" '::*' "$2/"; fi
+}
+espput() {    # espput DIR PARTDEV : copy files onto an ESP
+  if grep -qw vfat /proc/filesystems || modprobe vfat 2>/dev/null; then mnt "$2" "$ESPM"; cp -r "$1/." "$ESPM/"; umnt "$ESPM"
+  else MTOOLS_SKIP_CHECK=1 mcopy -s -n -i "$2" "$1"/* ::/; fi
+}
+ovattach() {  # ovattach VAR QCOW2 : raw view of a qcow2 image, via /dev/nbd or (no nbd module) a FUSE export
+  local n _v="" f
+  for n in /sys/block/nbd*; do [ -e "$n/size" ] && [ "$(cat "$n/size")" = 0 ] && { _v=/dev/$(basename "$n"); break; }; done
+  if [ -n "$_v" ]; then qemu-nbd -c "$_v" "$2"; NBDS+=("$_v"); sleep 1
+  else
+    f=$2.raw; : > "$f"
+    qemu-storage-daemon --daemonize --pidfile "$f.pid" --blockdev "driver=qcow2,node-name=ov,file.driver=file,file.filename=$2" \
+      --export "type=fuse,id=ov,node-name=ov,mountpoint=$f,writable=on"
+    _v=$f; NBDS+=("$_v")
+  fi
+  printf -v "$1" %s "$_v"
+}
+ovdetach() {
+  case $1 in
+    /dev/*) qemu-nbd -d "$1" >/dev/null;;
+    *) kill "$(cat "$1.pid")"; while [ -e "$1.pid" ]; do sleep 0.2; done; rm -f "$1";;
+  esac
+  drop NBDS "$1"
+}
 ntfs_used() { df -B1 "$1" | awk 'NR==2{printf "%.1f MB used of %.1f MB", $3/1e6, $2/1e6}'; }
 
 # ================================================================= check
 cmd_check() {
   local ok=1 c
-  for c in qm pvesm perl qemu-img qemu-nbd losetup sgdisk mkfs.fat mkntfs ntfs-3g wimlib-imagex genisoimage python3 make x86_64-w64-mingw32-gcc x86_64-w64-mingw32-windres; do
+  local host="qm pvesm perl qemu-nbd"
+  if [ -n "$VMDIR" ]; then
+    host="qemu-system-x86_64 qemu-storage-daemon"
+    grep -qw vfat /proc/filesystems || modprobe vfat 2>/dev/null || host+=" mcopy"
+    [ "$(id -u)" = 0 ] || { warn "needs root (loop devices, mounts)"; ok=0; }
+    [ -f "$OVMF_CODE" ] && [ -f "$OVMF_VARS" ] || { warn "no OVMF firmware found (install it, or set OVMF_CODE and OVMF_VARS)"; ok=0; }
+    [ $ACCEL = kvm ] || warn "no usable /dev/kvm: everything runs emulated, expect hours instead of minutes"
+  fi
+  for c in $host qemu-img losetup sgdisk mkfs.fat mkntfs ntfs-3g wimlib-imagex genisoimage python3 make x86_64-w64-mingw32-gcc x86_64-w64-mingw32-windres; do
     command -v $c >/dev/null || { warn "missing command: $c"; ok=0; }
   done
   python3 -c 'import hivex, pefile, PIL' 2>/dev/null || { warn "missing python modules (python3-hivex, python3-pefile, python3-pil)"; ok=0; }
@@ -183,7 +242,7 @@ cmd_bench() {
     --description "$MARK: bench = full Windows 11 the slim image is cut from" >/dev/null
   qm start "$BENCH_VMID"
   sleep 3; for _ in $(seq 1 15); do qm sendkey "$BENCH_VMID" spc 2>/dev/null || true; sleep 1; done   # "press any key to boot from CD"
-  log "installing Windows unattended (watch it in the Proxmox console; this takes a while)"
+  log "installing Windows unattended (watch it in the $CONSOLE; this takes a while)"
   waitqga "$BENCH_VMID" 5400 || die "guest agent never came up (did setup finish? is the virtio-win ISO right?)"
   waituser "$BENCH_VMID" 600 || die "no user logged on after setup"
   log "installed; prepping (appx/tasks/services, compactos off, autologon, boot config)"
@@ -235,7 +294,7 @@ cmd_build() {
   done
   grep -E 'catalogs needed|catalog bytes' "$WORK/logs/resolve.log" | tail -2
   printf 'DISK_GUID=%s\nESP_GUID=%s\nOS_GUID=%s\n' "$(disk_guid "$B")" "$(part_guid "$B" "$ESPN")" "$(part_guid "$B" "$OS")" > "$WORK/guids"
-  rm -rf "$E"; mnt -o ro "${B}p$ESPN" "$ESPM"; cp -a "$ESPM" "$E"; umnt "$ESPM"
+  rm -rf "$E"; espget "${B}p$ESPN" "$E"
   ( cd "$E/EFI/Microsoft/Boot"
     ls -d */ | grep -v -E '^(en-US|Fonts|Resources)/$' | xargs -r rm -rf
     rm -f memtest.efi BCD.LOG* bootmgfw.efi bootmgr.efi kd*.dll SecureBootRecovery.efi en-US/memtest.efi.mui; rm -rf ../Recovery
@@ -247,11 +306,9 @@ cmd_build() {
   log "pruning a copy-on-write overlay of the bench"
   modprobe nbd max_part=16 2>/dev/null || true
   local NBD="" n OV=$WORK/overlay.qcow2 fmt
-  for n in /sys/block/nbd*; do [ "$(cat "$n/size")" = 0 ] && { NBD=/dev/$(basename "$n"); break; }; done
-  [ -n "$NBD" ] || die "no free /dev/nbd device"
   fmt=$(qemu-img info --output=json "$BP" | python3 -c 'import json,sys;print(json.load(sys.stdin)["format"])')
   rm -f "$OV"; qemu-img create -q -f qcow2 -F "$fmt" -b "$BP" "$OV"
-  qemu-nbd -c "$NBD" "$OV"; NBDS+=("$NBD"); sleep 1
+  ovattach NBD "$OV"
   loop B "$NBD"
   ntfs noatime "${B}p$OS" "$SRC"
   python3 "$LIB/prune.py" "$SRC" "$LS/keep_build.txt" "$LS/keep_dirs.txt" | grep -v 'rmdir fail' || true
@@ -260,7 +317,7 @@ cmd_build() {
   umnt "$SRC"
   rm -f "$WORK/build.wim"
   wimlib-imagex capture "${B}p$OS" "$WORK/build.wim" win500 --compress=none 2>&1 | tr '\r' '\n' | tail -1
-  unloop "$B"; qemu-nbd -d "$NBD" >/dev/null; drop NBDS "$NBD"; rm -f "$OV"
+  unloop "$B"; ovdetach "$NBD"; rm -f "$OV"
 
   # --- 3. slim system on a ${WORK_MIB}MiB work disk of the target VM
   mkvm "$TARGET_VMID" win500 "Windows 11 in ${DISK_MIB}MiB (raw)"
@@ -271,7 +328,7 @@ cmd_build() {
   qm set "$TARGET_VMID" --sata0 "$WV,cache=unsafe,discard=on" >/dev/null
   [ -n "$OLD" ] && unlink_vol "$TARGET_VMID" "$OLD"
   WD=$(volpath "$WV"); mkdisk T "$WD"
-  mnt "${T}p1" "$ESPM"; cp -r "$E/." "$ESPM/"; umnt "$ESPM"
+  espput "$E" "${T}p1"
   wimlib-imagex apply "$WORK/build.wim" 1 "${T}p2" 2>&1 | tr '\r' '\n' | tail -1
   ntfs rw "${T}p2" "$TGT"; cp -r "$WORK/inject/." "$TGT/"; log "work disk: $(ntfs_used "$TGT")"; umnt "$TGT"
   unloop "$T"; rm -f "$WORK/build.wim"
@@ -285,7 +342,7 @@ cmd_build() {
   waituser "$TARGET_VMID" 240 || die "VERIFY FAIL: nobody logged on (autologon / LogonUI broken)"
   log "verify: user logged on"; sleep 30
   qm guest cmd "$TARGET_VMID" shutdown >/dev/null 2>&1 || true
-  for _ in $(seq 1 100); do stopped "$TARGET_VMID" && break; sleep 3; done; need_stopped "$TARGET_VMID"
+  for _ in $(seq 1 $((100 * SLOW))); do stopped "$TARGET_VMID" && break; sleep 3; done; need_stopped "$TARGET_VMID"
   # --- 6. drop the build-time agent + runtime junk
   loop T "$WD"; ntfs rw "${T}p2" "$TGT"
   local S32=$TGT/Windows/System32
@@ -417,11 +474,11 @@ repack() {    # repack WORKVOL : copy the finalized system onto a fresh DISK_MIB
   loop W "$(volpath "$WV")" ro
   rm -f "$WORK/repack.wim"
   wimlib-imagex capture "${W}p2" "$WORK/repack.wim" repack --compress=none 2>&1 | tr '\r' '\n' | tail -1
-  rm -rf "$WORK/esp-repack"; mnt -o ro "${W}p1" "$ESPM"; cp -a "$ESPM" "$WORK/esp-repack"; umnt "$ESPM"
+  rm -rf "$WORK/esp-repack"; espget "${W}p1" "$WORK/esp-repack"
   unloop "$W"
   FV=$(alloc "$TARGET_VMID" "$DISK_MIB"); [ -n "$FV" ] || die "could not allocate the final disk"
   FD=$(volpath "$FV"); mkdisk T "$FD"
-  mnt "${T}p1" "$ESPM"; cp -r "$WORK/esp-repack/." "$ESPM/"; umnt "$ESPM"
+  espput "$WORK/esp-repack" "${T}p1"
   wimlib-imagex apply "$WORK/repack.wim" 1 "${T}p2" 2>&1 | tr '\r' '\n' | tail -1
   ntfs ro "${T}p2" "$TGT"; log "final disk: $(ntfs_used "$TGT")"; umnt "$TGT"
   unloop "$T"; rm -f "$WORK/repack.wim"; rm -rf "$WORK/esp-repack"
@@ -460,6 +517,90 @@ cmd_compact() {
   cmd_size_one "$COMPACT_VMID"
 }
 
+# ================================================================= cdrw
+CDRW_MAX=734003200     # 700 MiB. an 80 min disc holds a bit more (~737 MB), CD-RWs vary, so no rounding up
+cmd_cdrw() {
+  [ -f "$OSCDIMG" ] || die "OSCDIMG must point at oscdimg.exe (Windows ADK, Deployment Tools)"
+  [[ $CDRW_SCRATCH_MB =~ ^[1-9][0-9]*$ ]] || die "CDRW_SCRATCH_MB must be a number"
+  command -v 7z >/dev/null || die "missing command: 7z (p7zip-full / 7zip)"
+  exists "$TARGET_VMID" && [ -n "$(vmdisk "$TARGET_VMID" sata0)" ] || die "no final disk on VM $TARGET_VMID (run: win500 build)"
+  exists "$BENCH_VMID" && owned "$BENCH_VMID" || die "no bench VM $BENCH_VMID (run: win500 bench)"
+  need_stopped "$TARGET_VMID"; need_stopped "$BENCH_VMID"
+  local C=$WORK/cdrw R W PE f L S32
+  R=$C/root; PE=$C/pe; W=$R/sources/boot.wim
+  rm -rf "$C"; mkdir -p "$R/sources" "$PE"
+
+  # --- 1. from the user's ISO: loaders, BCDs, boot.sdi, boot sectors, and the ramdisk drivers out of its boot.wim
+  log "taking the boot files and the ramdisk drivers from the ISO"
+  7z x -y -o"$R" "$(volpath "$WIN_ISO")" bootmgr bootmgr.efi boot efi sources/boot.wim > "$WORK/logs/cdrw-7z.log" || die "could not read the ISO (see $WORK/logs/cdrw-7z.log)"
+  mv "$W" "$C/iso-boot.wim"; mv "$R/boot/etfsboot.com" "$C/"
+  mv "$R/efi/microsoft/boot/efisys_noprompt.bin" "$C/efisys.bin"     # noprompt: no "press any key to boot from CD"
+  rm -f "$R"/boot/{bootfix.bin,bootsect.exe,memtest.exe} "$R"/efi/microsoft/boot/{memtest.efi,cdboot*.efi,efisys*.bin}   # bootfix = that prompt on BIOS
+  python3 "$LIB/rambcd.py" "$R/boot/bcd" "$R/efi/microsoft/boot/bcd"
+  WIMLIB_IMAGEX_IGNORE_CASE=1 wimlib-imagex extract "$C/iso-boot.wim" 1 --dest-dir="$PE" --no-acls --preserve-dir-structure \
+    /Windows/System32/{config/SYSTEM,Boot/winload.exe,Boot/winload.efi,drivers/ramdisk.sys,drivers/wimfsf.sys,drivers/fbwf.sys} >/dev/null
+  rm -f "$C/iso-boot.wim"
+
+  # --- 2. a copy of the final disk gets the drivers + settings, and becomes boot.wim
+  dd if="$(volpath "$(vmdisk "$TARGET_VMID" sata0)")" of="$C/disk.raw" bs=4M conv=sparse status=none
+  loop L "$C/disk.raw"; ntfs rw "${L}p2" "$TGT"; S32=$TGT/Windows/System32
+  python3 "$LIB/ramhive.py" "$S32/config/SYSTEM" "$PE/Windows/System32/config/SYSTEM" "$CDRW_SCRATCH_MB"
+  rm -f "$S32"/config/SYSTEM.LOG{,1,2}
+  mkdir -p "$S32/Boot"; cp "$PE"/Windows/System32/Boot/winload.* "$S32/Boot/"; cp "$PE"/Windows/System32/drivers/*.sys "$S32/drivers/"
+  umnt "$TGT"
+  wimlib-imagex capture "${L}p2" "$W" win500 --boot --compress=LZX 2>&1 | tr '\r' '\n' | tail -1
+  unloop "$L"; rm -f "$C/disk.raw"
+  log "boot.wim: $(stat -c %s "$W") bytes, disc tree: $(du -sb "$R" | cut -f1) bytes"
+  [ "$(du -sb "$R" | cut -f1)" -le $CDRW_MAX ] || die "the disc tree is already over $CDRW_MAX bytes, it can't fit a 700MB disc"
+
+  # --- 3. oscdimg.exe is a Windows program: the bench runs it, on a staging disk
+  cdrw_iso "$C"
+  python3 "$LIB/isocheck.py" "$C/win500-cdrw.iso" $CDRW_MAX || { rm -f "$C/win500-cdrw.iso"; die "the ISO is unusable, deleted it"; }
+  mv -f "$C/win500-cdrw.iso" "$CDRW_ISO"; rm -rf "$C"
+  log "CDRW DONE: $CDRW_ISO"
+}
+cdrw_iso() {  # cdrw_iso DIR : DIR/{root,etfsboot.com,efisys.bin} -> DIR/win500-cdrw.iso
+  local C=$1 V D L rc=0
+  V=$(alloc "$BENCH_VMID" $(( $(du -sm "$C/root" | cut -f1) * 2 + 256 ))); [ -n "$V" ] || die "could not allocate a staging disk on $DISK_STORE"
+  D=$(volpath "$V")
+  sgdisk -Z "$D" >/dev/null 2>&1 || true
+  sgdisk -n 1:2048:0 -t 1:0700 "$D" >/dev/null
+  loop L "$D"; mkntfs -Q -L W5CDRW "${L}p1" >/dev/null
+  ntfs rw "${L}p1" "$TGT"; cp -r "$C/root" "$C/etfsboot.com" "$C/efisys.bin" "$TGT/"; cp "$OSCDIMG" "$TGT/oscdimg.exe"
+  umnt "$TGT"; unloop "$L"
+  qm set "$BENCH_VMID" --sata2 "$V" >/dev/null
+  log "running oscdimg in the bench"
+  rm -f "$WORK/logs/cdrw-guest.log"
+  qm start "$BENCH_VMID"
+  waitqga "$BENCH_VMID" 900 || rc=1
+  [ $rc = 0 ] && { gps "$BENCH_VMID" 1800 "$GUEST/cdrw.ps1" 2>&1 | tee "$WORK/logs/cdrw-guest.log" | grep -E 'CDRW|rror' || true; }
+  vmstop "$BENCH_VMID"
+  if grep -q "CDRW OK" "$WORK/logs/cdrw-guest.log" 2>/dev/null; then
+    loop L "$D" ro; ntfs ro "${L}p1" "$TGT"; cp "$TGT/win500-cdrw.iso" "$C/"; umnt "$TGT"; unloop "$L"
+  else rc=1; fi
+  unlink_vol "$BENCH_VMID" "$V"
+  [ $rc = 0 ] || die "oscdimg failed (see $WORK/logs/cdrw-guest.log)"
+}
+
+cmd_burn() {  # burn the ISO, read it back, compare
+  [ -f "$CDRW_ISO" ] || die "no ISO at $CDRW_ISO (run: win500 cdrw)"
+  command -v xorriso >/dev/null || die "missing command: xorriso"
+  [ -b "$BURNER" ] || die "no disc drive at $BURNER (set BURNER)"
+  local a; read -rp "everything on the disc in $BURNER gets erased. type 'burn' to go on: " a
+  [ "$a" = burn ] || { log "not burning"; return 0; }
+  xorriso -as cdrecord -v dev="$BURNER" blank=as_needed padsize=150s "$CDRW_ISO" || die "burning failed"
+  xorriso -outdev "$BURNER" -eject all >/dev/null 2>&1 || true; xorriso -outdev "$BURNER" -load >/dev/null 2>&1 || true   # drop the cached (old) contents
+  cmp -n "$(stat -c %s "$CDRW_ISO")" "$CDRW_ISO" "$BURNER" || die "the disc does not match the ISO"
+  log "BURN DONE: disc verified"
+}
+ask_media() { # after a build, on a terminal: ISO, disc, or leave it
+  [ -t 0 ] || return 0
+  local a
+  printf '\nbuild finished. want it on something that runs from RAM?\n  1) win500 ISO\n  2) CD/DVD (makes the ISO, then burns it)\n  enter) no, just the VM\n'
+  read -rp "> " a
+  case $a in 1) cmd_cdrw;; 2) cmd_cdrw; cmd_burn;; esac
+}
+
 # ================================================================= size
 cmd_size_one() {
   local id=$1 v d L
@@ -475,10 +616,12 @@ case $CMD in
   check)   cmd_check;;
   bench)   cmd_check; cmd_bench;;
   shell)   cmd_shell;;
-  build)   cmd_build;;
+  build)   cmd_build; ask_media;;
   compact) cmd_compact;;
+  cdrw)    cmd_cdrw;;
+  burn)    cmd_burn;;
   size)    cmd_size;;
-  all)     cmd_check; cmd_bench; cmd_shell; cmd_build; [ -n "$COMPACT_VMID" ] && cmd_compact; cmd_size;;
+  all)     cmd_check; cmd_bench; cmd_shell; cmd_build; [ -n "$COMPACT_VMID" ] && cmd_compact; cmd_size; ask_media;;
   *)       die "unknown command '$CMD' (try: win500 help)";;
 esac
 }; exit

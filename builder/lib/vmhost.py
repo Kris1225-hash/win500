@@ -106,7 +106,11 @@ def rpc(path, setup, cmd, args, timeout):
             r = json.loads(l.lstrip(b"\xff"))
             if "error" in r: raise OSError(r["error"].get("desc", "error"))
             if "return" in r and (want is None or r["return"] == want): return r["return"]
-    setup(f, call); return call(cmd, args)
+    # nobody home (QEMU accepts the connection even if the agent is dead) is not the same as a command
+    # that was sent and got no answer: only the second one is a TimeoutError
+    try: setup(f, call)
+    except TimeoutError: raise ConnectionError("no answer on " + path)
+    return call(cmd, args)
 def qmp(i, cmd, **a):
     return rpc(vf(i, "qmp"), lambda f, call: (f.readline(), call("qmp_capabilities", None)), cmd, a, 20)
 def qga(i, cmd, **a):
@@ -134,8 +138,8 @@ def main_qm(a):
         t = int(opts(a).get("timeout", 60)) * SLOW
         # the VM can be gone before it answers, so errors here mean nothing: only waitstop decides
         try: qga(i, "guest-shutdown")
-        except TimeoutError: pass                 # no answer to this command is normal
-        except (OSError, ValueError):             # no agent: ACPI
+        except TimeoutError: pass                 # sent, no answer: normal for this command
+        except (OSError, ValueError):             # no agent, or a dead one: ACPI
             try: qmp(i, "system_powerdown")
             except (OSError, ValueError): pass
         waitstop(i, t) or fail("shutdown timed out")

@@ -527,30 +527,34 @@ cmd_cdrw() {
   exists "$TARGET_VMID" && [ -n "$(vmdisk "$TARGET_VMID" sata0)" ] || die "no final disk on VM $TARGET_VMID (run: win500 build)"
   exists "$BENCH_VMID" && owned "$BENCH_VMID" || die "no bench VM $BENCH_VMID (run: win500 bench)"
   need_stopped "$TARGET_VMID"; need_stopped "$BENCH_VMID"
-  local C=$WORK/cdrw R W PE f L S32
+  local C=$WORK/cdrw R W PE L
   R=$C/root; PE=$C/pe; W=$R/sources/boot.wim
   rm -rf "$C"; mkdir -p "$R/sources" "$PE"
 
   # --- 1. from the user's ISO: loaders, BCDs, boot.sdi, boot sectors, and the ramdisk drivers out of its boot.wim
-  log "taking the boot files and the ramdisk drivers from the ISO"
+  log "taking the boot files and WinPE's drivers from the ISO"
   7z x -y -o"$R" "$(volpath "$WIN_ISO")" bootmgr bootmgr.efi boot efi sources/boot.wim > "$WORK/logs/cdrw-7z.log" || die "could not read the ISO (see $WORK/logs/cdrw-7z.log)"
   mv "$W" "$C/iso-boot.wim"; mv "$R/boot/etfsboot.com" "$C/"
   mv "$R/efi/microsoft/boot/efisys_noprompt.bin" "$C/efisys.bin"     # noprompt: no "press any key to boot from CD"
   rm -f "$R"/boot/{bootfix.bin,bootsect.exe,memtest.exe} "$R"/efi/microsoft/boot/{memtest.efi,cdboot*.efi,efisys*.bin}   # bootfix = that prompt on BIOS
   python3 "$LIB/rambcd.py" "$R/boot/bcd" "$R/efi/microsoft/boot/bcd"
-  WIMLIB_IMAGEX_IGNORE_CASE=1 wimlib-imagex extract "$C/iso-boot.wim" 1 --dest-dir="$PE" --no-acls --preserve-dir-structure \
-    /Windows/System32/{config/SYSTEM,Boot/winload.exe,Boot/winload.efi,drivers/ramdisk.sys,drivers/wimfsf.sys,drivers/fbwf.sys} >/dev/null
+  WIMLIB_IMAGEX_IGNORE_CASE=1 wimlib-imagex extract "$C/iso-boot.wim" 1 --dest-dir="$PE" --no-acls --no-attributes --preserve-dir-structure \
+    /Windows/INF /Windows/System32/{config/SYSTEM,Boot/winload.exe,Boot/winload.efi,drivers,DriverStore/FileRepository,drvinst.exe,drvstore.dll,devrtl.dll,spinf.dll,newdev.dll,devobj.dll} \
+    > "$WORK/logs/cdrw-wim.log" 2>&1 || die "boot.wim is missing files (see $WORK/logs/cdrw-wim.log)"
   rm -f "$C/iso-boot.wim"
 
-  # --- 2. a copy of the final disk gets the drivers + settings, and becomes boot.wim
-  dd if="$(volpath "$(vmdisk "$TARGET_VMID" sata0)")" of="$C/disk.raw" bs=4M conv=sparse status=none
-  loop L "$C/disk.raw"; ntfs rw "${L}p2" "$TGT"; S32=$TGT/Windows/System32
-  python3 "$LIB/ramhive.py" "$S32/config/SYSTEM" "$PE/Windows/System32/config/SYSTEM" "$CDRW_SCRATCH_MB"
-  rm -f "$S32"/config/SYSTEM.LOG{,1,2}
-  mkdir -p "$S32/Boot"; cp "$PE"/Windows/System32/Boot/winload.* "$S32/Boot/"; cp "$PE"/Windows/System32/drivers/*.sys "$S32/drivers/"
+  # --- 2. a copy of the final system on a roomier volume gets the drivers + settings, and becomes boot.wim
+  loop L "$(volpath "$(vmdisk "$TARGET_VMID" sata0)")" ro
+  wimlib-imagex capture "${L}p2" "$C/disk.wim" win500 --compress=none 2>&1 | tr '\r' '\n' | tail -1
+  unloop "$L"
+  truncate -s 2G "$C/vol.raw"; mkntfs -F -Q -L Windows "$C/vol.raw" >/dev/null 2>&1; loop L "$C/vol.raw"
+  wimlib-imagex apply "$C/disk.wim" 1 "$L" 2>&1 | tr '\r' '\n' | tail -1; rm -f "$C/disk.wim"
+  ntfs rw "$L" "$TGT"
+  python3 "$LIB/ramhive.py" "$TGT" "$PE" "$CDRW_SCRATCH_MB"
+  rm -f "$TGT"/Windows/System32/config/SYSTEM.LOG{,1,2}
   umnt "$TGT"
-  wimlib-imagex capture "${L}p2" "$W" win500 --boot --compress=LZX 2>&1 | tr '\r' '\n' | tail -1
-  unloop "$L"; rm -f "$C/disk.raw"
+  wimlib-imagex capture "$L" "$W" win500 --boot --compress=LZX 2>&1 | tr '\r' '\n' | tail -1
+  unloop "$L"; rm -f "$C/vol.raw"
   log "boot.wim: $(stat -c %s "$W") bytes, disc tree: $(du -sb "$R" | cut -f1) bytes"
   [ "$(du -sb "$R" | cut -f1)" -le $CDRW_MAX ] || die "the disc tree is already over $CDRW_MAX bytes, it can't fit a 700MB disc"
 
@@ -566,7 +570,7 @@ cdrw_iso() {  # cdrw_iso DIR : DIR/{root,etfsboot.com,efisys.bin} -> DIR/win500-
   D=$(volpath "$V")
   sgdisk -Z "$D" >/dev/null 2>&1 || true
   sgdisk -n 1:2048:0 -t 1:0700 "$D" >/dev/null
-  loop L "$D"; mkntfs -Q -L W5CDRW "${L}p1" >/dev/null
+  loop L "$D"; mkntfs -Q -L W5CDRW "${L}p1" >/dev/null 2>&1
   ntfs rw "${L}p1" "$TGT"; cp -r "$C/root" "$C/etfsboot.com" "$C/efisys.bin" "$TGT/"; cp "$OSCDIMG" "$TGT/oscdimg.exe"
   umnt "$TGT"; unloop "$L"
   qm set "$BENCH_VMID" --sata2 "$V" >/dev/null

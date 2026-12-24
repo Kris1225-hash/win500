@@ -1,13 +1,14 @@
 # Guide: building win500 yourself
 
-This walks through a complete build on a Proxmox VE host, from a stock ISO to the 476 MiB
+This walks through a complete build, on a Proxmox VE host or any Linux with QEMU, from a stock ISO to the 476 MiB
 VM. It covers what each stage does, roughly how long it takes, what the log should look
 like, and what to do when it doesn't. Every stage logs to `$WORK/logs/<stage>.log`.
 
 ## 1. What you need
 
-**Host**: Proxmox VE (tested on 9.3), root shell. The builder uses `qm`, `pvesm`
-and the PVE perl modules, so it has to run on the Proxmox host itself.
+**Host**: Proxmox VE (tested on 9.3), or [any other Linux](#any-other-linux) with QEMU. Root
+shell either way (loop devices, mounts). On Proxmox the builder uses `qm`, `pvesm` and the PVE
+perl modules, so it has to run on the host itself.
 
 **Packages**:
 
@@ -18,6 +19,25 @@ apt install wimtools ntfs-3g gdisk dosfstools genisoimage \
 
 `qemu-img`/`qemu-nbd` come with Proxmox. The `nbd` kernel module is used for a
 copy-on-write view of the bench disk.
+
+### Any other Linux
+
+If there's no `qm`, the builder drives QEMU itself (`builder/lib/vmhost.py`). Extra packages:
+
+| distro | packages |
+|---|---|
+| Debian, Ubuntu | the list above + `qemu-system-x86 qemu-utils ovmf mtools` |
+| Fedora | `qemu-system-x86 qemu-img edk2-ovmf mtools wimlib-utils ntfs-3g ntfsprogs gdisk dosfstools genisoimage python3-hivex python3-pefile python3-pillow mingw64-gcc make` |
+| Arch | `qemu-full edk2-ovmf mtools wimlib ntfs-3g gptfdisk dosfstools cdrtools hivex python-pefile python-pillow mingw-w64-gcc make` |
+
+What's different from Proxmox:
+- `WIN_ISO` and `VIRTIO_ISO` are plain file paths. `DISK_STORE` and `ISO_STORE` can be anything:
+  VMs, disks (sparse raw files) and generated ISOs live in `$WORK/vms`, so `WORK` needs ~30 GB
+- the VM ids are just names. The console is VNC on `127.0.0.1`, port 5900 + VM id
+- `BRIDGE` is used if it exists (needs `qemu-bridge-helper` set up), otherwise the VMs get NAT
+- no snapshots. The builder says so and carries on
+- without `/dev/kvm` it still works, emulated: every timeout gets longer and so does everything else
+- OVMF is looked up in the usual places. Set `OVMF_CODE` and `OVMF_VARS` if yours isn't found
 
 **Space**:
 - VM storage (`DISK_STORE`): the bench is a 40 GB disk with ~23 GB used (thin storage

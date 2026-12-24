@@ -20,8 +20,8 @@ Stock 25H2 takes **22.55 GB** of plain file data once CompactOS is off. That's a
 
 ![the w5 apps: explorer, Task Manager, Control Panel, winver, regedit, cmd](docs/img/apps.png)
 
-It's built by a script, `builder/win500`, that runs on a **Proxmox VE** host. You give it a
-stock Windows 11 ISO and get a VM back:
+It's built by a script, `builder/win500`, that runs on any Linux with QEMU, or on a
+**Proxmox VE** host. You give it a stock Windows 11 ISO and get a VM back:
 
 ```
 win500 bench     # unattended install of a full Windows 11 "bench" VM + prep       (~20 min)
@@ -55,7 +55,8 @@ at build time, including the icons of the replacement apps.
 
 ## Quick start
 
-On a Proxmox VE host (tested on 9.3):
+On Proxmox VE (tested on 9.3), or any Linux with QEMU (add `qemu-system-x86 qemu-utils ovmf`;
+other distros: [package names](docs/guide.md#any-other-linux)):
 
 ```sh
 apt install wimtools ntfs-3g gdisk dosfstools genisoimage python3-hivex python3-pefile python3-pil mingw-w64 make
@@ -96,7 +97,7 @@ The mistakes made along the way are in [docs/lessons.md](docs/lessons.md). There
 ## Repository layout
 
 ```
-builder/win500             the builder (bash, Proxmox VE)
+builder/win500             the builder (bash; Proxmox VE or plain QEMU)
 builder/win500.conf.example
 builder/lib/               python helpers: manifest resolver, pruning, catalog cover, registry tools, .mun/cursor slimming
 builder/guest/             autounattend template, bench prep + CompactOS scripts (run inside Windows)

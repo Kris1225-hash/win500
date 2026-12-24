@@ -42,13 +42,20 @@ def opts(a):
         if not k.startswith("--"): fail("unexpected argument " + k)
         r[k[2:]] = a.pop(0)
     return r
+def detach(i, c, k):          # like Proxmox: a VM's own disk that loses its slot stays in the config as unusedN
+    v = c.pop(k, "").split(",")[0]
+    if k.startswith("sata") and ":vm-%s-disk-" % i in v:
+        n = 0
+        while "unused%d" % n in c: n += 1
+        c["unused%d" % n] = v
 def setopts(i, c, o):
-    for k in o.pop("delete", "").split(","): c.pop(k, None)
+    for k in o.pop("delete", "").split(","): detach(i, c, k)
     for k, v in o.items():
         if k == "efidisk0":                       # the VM's own copy of the UEFI variables
             shutil.copyfile(os.environ["OVMF_VARS"], vf(i, "vars.fd")); v = "vars.fd"
         m = re.match(r"([\w-]+):(\d+)(,.*)?$", v)
         if m and k.startswith("sata"): v = newdisk(i, m[1], m[2]) + (m[3] or "")
+        if c.get(k, "").split(",")[0] != v.split(",")[0]: detach(i, c, k)
         c[k] = v
     save(i, c)
 

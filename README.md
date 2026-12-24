@@ -27,6 +27,7 @@ It's built by a script, `builder/win500`, that runs on any Linux with QEMU, or o
 win500 bench     # unattended install of a full Windows 11 "bench" VM + prep       (~20 min)
 win500 build     # cut the bench down to the manifest, fix the registry, repack     (~4 min)
 win500 compact   # optional CompactOS copy                                         (~5 min)
+win500 cdrw      # optional 233 MB ISO that runs the whole thing from RAM          (~3 min)
 ```
 
 No Microsoft files are in this repository. Everything Windows comes from your own ISO
@@ -43,6 +44,14 @@ at build time, including the icons of the replacement apps.
 - cmd, batch files, `reg`, `regedit` (UAC elevates admins silently), `net user`, `ipconfig`, `ping`, `whoami`, `hostname`
 - networking: DHCP, DNS (`getaddrinfo`, not only `nslookup`), the e1000e driver
 - clean ACPI shutdown from Proxmox
+
+## From a CD, in RAM
+
+`win500 cdrw` turns the finished system into a bootable ISO (BIOS + UEFI, Secure Boot too) that has to
+fit a 700 MB CD-RW, or the build fails. It's 233 MB. The same Windows, same desktop, no disk: it loads into
+a ramdisk, every write stays in RAM, and a reboot forgets everything. 1 GB of RAM is enough to
+boot. After `build` the builder asks if you want it, and can burn it too. Limits and how it
+works: [docs/how-it-works.md §9](docs/how-it-works.md#9-booting-from-a-cd-into-ram).
 
 ## What doesn't (by design)
 

@@ -219,6 +219,32 @@ COMPACT OK
 "before/after" is what Windows counts, and the last line is what ntfs-3g counts. The file count is low
 because ntfs-3g doesn't list WOF-compressed files as regular files.
 
+### `win500 cdrw`: an ISO that runs from RAM (optional)
+
+Needs a finished `build`, the bench, `7z` (`7zip`, older Debian: `p7zip-full`) and `oscdimg.exe` from the
+Windows ADK ("Deployment Tools", the amd64 one). Set `OSCDIMG` to its path. `build` and `all`
+ask for it at the end when they run in a terminal:
+
+```
+build finished. want it on something that runs from RAM?
+  1) win500 ISO
+  2) CD/DVD (makes the ISO, then burns it)
+  enter) no, just the VM
+```
+
+```
+[win500 02:45:00] taking the boot files and WinPE's drivers from the ISO
+ramhive: 1280 files (184 MB) from boot.wim, 200 driver services back on, 512 MB scratch
+[win500 02:46:00] boot.wim: 205874123 bytes, disc tree: 244400715 bytes
+[win500 02:46:29] running oscdimg in the bench
+CDRW OK
+isocheck: 232503296 bytes, 501.5 MB below the limit, boots BIOS + UEFI
+[win500 02:47:20] CDRW DONE: /mnt/hdd/win500-cdrw/work/win500-cdrw.iso
+```
+
+`win500 burn` writes it to the drive in `BURNER` with `xorriso` and reads it back. It erases the disc,
+so it wants you to type `burn` first.
+
 ## 7. Check it by hand
 
 Start the VM and open the console. These are the things that broke at some point without any

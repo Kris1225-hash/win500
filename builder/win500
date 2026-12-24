@@ -8,7 +8,7 @@
 #   build     bench -> slim disk on TARGET_VMID: prune, finalize, verify, repack  ~4 min
 #   compact   CompactOS copy of the final disk on COMPACT_VMID (bench = compressor) ~5 min
 #   all       bench + shell + build + compact
-#   cdrw      ISO of the final disk that runs from RAM, BIOS + UEFI, max 700MB   ~5 min
+#   cdrw      ISO of the final disk that runs from RAM, BIOS + UEFI, max 700MB   ~3 min
 #   burn      write that ISO to a CD/DVD in BURNER
 #   size      disk / NTFS usage of the target and compact VMs
 #

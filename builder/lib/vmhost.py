@@ -85,7 +85,7 @@ def start(i):
          "-drive", "if=pflash,unit=1,format=raw,file=" + vf(i, "vars.fd"),
          "-qmp", "unix:%s,server=on,wait=off" % vf(i, "qmp"), "-pidfile", vf(i, "pid"), "-daemonize"]
     br = os.environ.get("BRIDGE", "")
-    q += ["-netdev", "bridge,id=n0,br=" + br if br else "user,id=n0", "-device", "e1000e,netdev=n0"]
+    q += ["-netdev", "bridge,id=n0,br=" + br if br else "user,id=n0", "-device", "e1000e,netdev=n0,mac=" + c["mac"]]
     port = 0
     for k in sorted(k for k in c if re.match(r"(sata|ide)\d$", k)):
         vol, *rest = c[k].split(","); cd = "media=cdrom" in rest
@@ -117,6 +117,15 @@ def qga(i, cmd, **a):
     sid = random.randint(1, 2**31)
     return rpc(vf(i, "qga"), lambda f, call: call("guest-sync", {"id": sid}, sid), cmd, a, 5 * SLOW)
 
+def shutdown(i, timeout):
+    # the VM can be gone before it answers, so errors here mean nothing: only waitstop decides
+    try: qga(i, "guest-shutdown")
+    except TimeoutError: pass                     # sent, no answer: normal for this command
+    except (OSError, ValueError):                 # no agent, or a dead one: ACPI
+        try: qmp(i, "system_powerdown")
+        except (OSError, ValueError): pass
+    waitstop(i, timeout * SLOW) or fail("shutdown timed out")
+
 # ---------------------------------------------------------------- commands
 def main_qm(a):
     sub = a.pop(0)
@@ -125,27 +134,26 @@ def main_qm(a):
     i = a.pop(0)
     if sub == "create":
         if os.path.exists(vf(i, "config")): fail("VM %s exists" % i)
-        os.makedirs(vdir(i), exist_ok=True); setopts(i, {}, opts(a)); return
+        os.makedirs(vdir(i), exist_ok=True)
+        setopts(i, {"mac": "52:54:00:%02x:%02x:%02x" % tuple(random.randbytes(3))}, opts(a)); return
     c = load(i)
     if sub == "set": setopts(i, c, opts(a))
     elif sub == "config": print("".join("%s: %s\n" % kv for kv in sorted(c.items())), end="")
     elif sub == "status": print("status: " + ("running" if pid(i) else "stopped"))
     elif sub == "start": start(i)
     elif sub == "stop":
-        if pid(i): os.kill(pid(i), signal.SIGTERM)
+        p = pid(i)
+        try: p and os.kill(p, signal.SIGTERM)
+        except ProcessLookupError: pass
         waitstop(i, 30) or fail("VM %s did not stop" % i)
-    elif sub == "shutdown":
-        t = int(opts(a).get("timeout", 60)) * SLOW
-        # the VM can be gone before it answers, so errors here mean nothing: only waitstop decides
-        try: qga(i, "guest-shutdown")
-        except TimeoutError: pass                 # sent, no answer: normal for this command
-        except (OSError, ValueError):             # no agent, or a dead one: ACPI
-            try: qmp(i, "system_powerdown")
-            except (OSError, ValueError): pass
-        waitstop(i, t) or fail("shutdown timed out")
-    elif sub == "reboot":
-        try: qga(i, "guest-shutdown", mode="reboot")
-        except TimeoutError: pass
+    elif sub == "shutdown": shutdown(i, int(opts(a).get("timeout", 60)))
+    elif sub == "reboot": shutdown(i, 300); start(i)          # down and up again like Proxmox, so nobody talks to the old session
+    elif sub == "destroy":
+        if pid(i): fail("VM %s is running" % i)
+        for k, v in c.items():
+            v = v.split(",")[0]
+            if re.match(r"(sata|unused)\d+$", k) and ":vm-%s-disk-" % i in v and os.path.exists(volpath(v)): os.unlink(volpath(v))
+        shutil.rmtree(vdir(i))
     elif sub == "sendkey": qmp(i, "human-monitor-command", **{"command-line": "sendkey " + a[0]})
     elif sub == "agent": qga(i, "guest-" + a[0])
     elif sub == "guest cmd":

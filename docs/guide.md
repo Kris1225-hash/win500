@@ -35,6 +35,8 @@ What's different from Proxmox:
   VMs, disks (sparse raw files) and generated ISOs live in `$WORK/vms`, so `WORK` needs ~30 GB
 - the VM ids are just names. The console is VNC on `127.0.0.1`, port 5900 + VM id
 - `BRIDGE` is used if it exists (needs `qemu-bridge-helper` set up), otherwise the VMs get NAT
+- `win500 start 501`, `stop 501` and `destroy 501` do what the Proxmox buttons would. The raw disk
+  is `$WORK/vms/images/vm-501-disk-*.raw`, if you'd rather boot it in something else (UEFI, SATA, e1000e)
 - no snapshots. The builder says so and carries on
 - without `/dev/kvm` it still works, emulated: every timeout gets longer and so does everything else
 - OVMF is looked up in the usual places. Set `OVMF_CODE` and `OVMF_VARS` if yours isn't found
@@ -247,7 +249,7 @@ so it wants you to type `burn` first.
 
 ## 7. Check it by hand
 
-Start the VM and open the console. These are the things that broke at some point without any
+Start the VM (without Proxmox: `win500 start 501`) and open the console. These are the things that broke at some point without any
 screenshot showing it:
 
 - [ ] it boots to the w5shell desktop without asking for a password

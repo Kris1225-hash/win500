@@ -37,7 +37,7 @@ mkdir -p "$WORK"/{logs,mnt/src,mnt/tgt,mnt/esp}
 
 # ---------------------------------------------------------------- host: Proxmox VE, or any Linux with QEMU
 CONSOLE="Proxmox console"; SLOW=1        # guest timeouts are multiplied by this
-if ! command -v qm >/dev/null; then
+if [ "$VMHOST" = qemu ] || ! command -v qm >/dev/null; then     # VMHOST=qemu: plain QEMU even on Proxmox
   export VMDIR=${VMDIR:-$WORK/vms} ACCEL OVMF_CODE OVMF_VARS BRIDGE
   mkdir -p "$VMDIR"/{images,iso}
   if [ -w /dev/kvm ]; then ACCEL=kvm; else ACCEL=tcg; SLOW=12; fi

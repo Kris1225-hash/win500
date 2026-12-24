@@ -1,6 +1,6 @@
 # win500 builder config. copy to builder/win500.conf (or pass -c FILE).
 
-# --- ISOs: Proxmox volume ids, or plain file paths (/home/me/Win11.iso)
+# --- ISOs: Proxmox volume ids. without Proxmox: file paths (/home/me/Win11.iso)
 WIN_ISO="local:iso/Win11_25H2_English_x64.iso"   # stock Windows 11 25H2 ISO (tested: build 26200.6584)
 VIRTIO_ISO="local:iso/virtio-win.iso"            # virtio-win ISO, only for the QEMU guest agent during the build
 ISO_STORE="local"                                # storage (content: iso) where the unattend ISO gets written
